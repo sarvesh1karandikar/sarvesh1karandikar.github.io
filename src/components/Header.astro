@@ -56,10 +56,9 @@ const mailHref = `mailto:${content.links.email}?subject=${encodeURIComponent(mai
 </header>
 
 <script>
-  // Mark JS as available: the JS hamburger is hidden by default
-  // in CSS and only shown when this class exists, so without JS
-  // the <noscript> label fallback is the one visible control.
-  document.documentElement.classList.add("js");
+  // NOTE (run 5): the "js" class on <html> is now added by the
+  // <head> script in BaseLayout, not here — this chunk is
+  // deferred, and the hamburger must not depend on it.
   // Real keyboard-operable menu button (finding 3): toggles the
   // DaisyUI drawer checkbox, keeps aria-expanded in sync, moves
   // focus into the drawer on open and back on close / Escape.

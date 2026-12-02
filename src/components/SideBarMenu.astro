@@ -18,7 +18,7 @@ const labels: Record<string, string> = {
 <nav aria-label="Primary">
   <ul class="menu grow shrink menu-md overflow-y-auto">
     {sections.map((id) => (
-      <li><a class="py-3 text-base" data-section={id} href={`/#${id}`}>{labels[id]}</a></li>
+      <li><a class="py-3 text-base" data-section={id} href={`/#${id}`} aria-current={id === (sideBarActiveItemID || "home") ? "true" : undefined}>{labels[id]}</a></li>
     ))}
     <li>
       <a
