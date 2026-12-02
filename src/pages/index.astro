@@ -4,11 +4,12 @@ import { content } from "../data/content";
 
 const { profile, links, workCaseStudies, projects, experience, education, academic, skills } = content;
 const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
+const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject)}`;
 ---
 
 <BaseLayout sideBarActiveItemID="home">
   <!-- Hero -->
-  <section id="home" class="pb-12 mt-5 scroll-mt-20">
+  <section id="home" tabindex="-1" class="pb-12 mt-5 scroll-mt-20">
     <img
       src="/profile.jpg"
       alt=""
@@ -24,42 +25,44 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
     <div class="py-2">
       <p class="text-lg">{profile.intro}</p>
       <p class="text-lg mt-2 font-semibold">Senior Software Engineer at Cisco, looking for agent infrastructure and Forward Deployed Engineer roles in the Bay Area — open to conversations.</p>
+      <p class="text-sm mt-2">Based in San Jose, CA · ~6 years in infra &amp; platform</p>
     </div>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-accent-custom" href="#contact">Get in touch</a>
+      <a class="btn btn-accent-custom" href={mailHref}>Get in touch</a>
       <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-outline">Résumé (PDF) — download</a>
     </div>
     <nav aria-label="On this page" class="mt-6">
-      <p class="text-sm">
-        <span>On this page:</span>{" "}
-        <a class="inline-block py-2" href="#career-arc">Career arc</a>{" · "}
-        <a class="inline-block py-2" href="#how-i-work">How I work</a>{" · "}
-        <a class="inline-block py-2" href="#work">Engineering work</a>{" · "}
-        <a class="inline-block py-2" href="#projects">Projects</a>{" · "}
-        <a class="inline-block py-2" href="#experience">Experience</a>{" · "}
-        <a class="inline-block py-2" href="#skills">Skills</a>{" · "}
-        <a class="inline-block py-2" href="#contact">Contact</a>
-      </p>
+      <p class="text-sm font-semibold mb-2">On this page:</p>
+      <ul class="flex flex-wrap gap-2">
+        <li><a class="chip-link" href="#home">Home</a></li>
+        <li><a class="chip-link" href="#career-arc">Career Arc</a></li>
+        <li><a class="chip-link" href="#how-i-work">How I Work</a></li>
+        <li><a class="chip-link" href="#work">Engineering Work</a></li>
+        <li><a class="chip-link" href="#projects">Independent Projects</a></li>
+        <li><a class="chip-link" href="#experience">Experience</a></li>
+        <li><a class="chip-link" href="#skills">Skills</a></li>
+        <li><a class="chip-link" href="#contact">Get in Touch</a></li>
+      </ul>
     </nav>
   </section>
 
   <!-- Career arc -->
-  <section id="career-arc" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">01 · At a glance</p>
+  <section id="career-arc" tabindex="-1" class="mb-12 scroll-mt-20">
+    <p class="section-eyebrow">At a glance</p>
     <h2 class="text-3xl w-full font-bold mb-4">Career arc</h2>
     <ul class="relative border-l-2 border-base-300 pl-6 grid gap-4">
       {profile.timeline.map((t) => (
         <li class="relative">
           <span aria-hidden="true" class="absolute -left-[1.95rem] top-1.5 h-3 w-3 rounded-full bg-base-content"></span>
-          <span class="font-bold">{t.period}</span> — {t.label}
+          <span class="font-bold">{t.period}</span> — {t.label} · {t.role}
         </li>
       ))}
     </ul>
   </section>
 
   <!-- How I work -->
-  <section id="how-i-work" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">02 · Principles</p>
+  <section id="how-i-work" tabindex="-1" class="mb-12 scroll-mt-20">
+    <p class="section-eyebrow">Principles</p>
     <h2 class="text-3xl w-full font-bold mb-4">How I work</h2>
     <p class="mb-5">Three principles guide how I build: make the boundaries explicit, treat state as part of the design, and test what happens when things fail.</p>
     <ul class="grid gap-4">
@@ -67,19 +70,23 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
         <li>
           <h3 class="font-bold text-xl">{pr.title}</h3>
           <p>{pr.text}</p>
-          {pr.link && (
-            <p class="mt-1"><a href={pr.link.href}>{pr.link.text} →</a></p>
-          )}
         </li>
       ))}
     </ul>
+    <p class="mt-4">See it in practice → <a href="#ai-canvas">AI Canvas case study</a></p>
   </section>
 
   <!-- Engineering work: full case studies -->
-  <section id="work" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">03 · Case studies</p>
-    <h2 class="text-3xl w-full font-bold mb-4">Engineering work</h2>
+  <section id="work" tabindex="-1" class="mb-12 scroll-mt-20">
+    <p class="section-eyebrow">Case studies</p>
+    <h2 class="text-3xl sm:text-4xl w-full font-bold mb-4">Engineering work</h2>
     <p class="mb-5">Three systems where I owned a hard piece of the problem — agent execution, platform coordination, and cloud networking — and what each one now does.</p>
+    <p class="text-sm mb-6">Diagram key:
+      <span class="legend-dot" style="background: var(--site-accent)"></span> main flow ·
+      <span class="legend-dot" style="background: var(--site-blue)"></span> stored state ·
+      <span class="legend-dot" style="background: var(--site-amber)"></span> coordination ·
+      <span class="legend-dot" style="background: currentColor; opacity: .55"></span> outside the system.
+    </p>
     <p class="mb-6 text-sm">
       <a href="#ai-canvas">AI Canvas</a>{" · "}
       <a href="#nexus-dashboard">Nexus Dashboard</a>{" · "}
@@ -92,7 +99,7 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
         <article id={w.id} class="case-card mb-10 rounded-lg border border-base-300 p-5 sm:p-6 scroll-mt-20">
           <h3 class="text-2xl font-bold">{w.title} — {w.subtitle}</h3>
           <p class="tldr">{w.tldr}</p>
-          <p class="text-sm mb-2">{w.company} · {w.period}{i === 0 && (<span class="font-bold" style="color: var(--site-accent);"> · ● Featured work</span>)}</p>
+          <p class="text-sm font-medium mb-2">{w.company} · {w.period}{i === 0 && (<span class="font-bold" style="color: var(--site-accent);"> · ● Featured work</span>)}</p>
           {job?.productLink && (
             <p class="mb-2"><a class="link" href={job.productLink.href} target="_blank" rel="noopener noreferrer">{job.productLink.text} ↗</a></p>
           )}
@@ -110,103 +117,90 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
               {job.bullets.map((b) => (<li>{b}</li>))}
             </ul>
           )}
+          {w.fieldNote && (
+            <p class="mt-3"><span class="font-bold">Closest to field work:</span> {w.fieldNote}</p>
+          )}
 
           {w.id === "ai-canvas" && (
             <figure class="mt-6">
-              <div class="diagram-scroll">
-                <svg role="img" aria-label="Diagram: the orchestrator sends work through the AgentCore integration into an isolated sandbox; Redis and Temporal coordinate session state underneath." viewBox="0 0 560 170" class="diagram-svg">
-                  <g fill="none" stroke-width="1.5">
-                    <rect x="10" y="20" width="150" height="44" rx="6" class="dg-teal" />
-                    <rect x="205" y="20" width="150" height="44" rx="6" class="dg-fill-teal" />
-                    <rect x="400" y="20" width="150" height="44" rx="6" class="dg-blue" />
-                    <rect x="130" y="110" width="300" height="36" rx="6" stroke-dasharray="5 4" class="dg-amber" />
-                    <line x1="160" y1="42" x2="205" y2="42" class="dg-teal" /><line x1="355" y1="42" x2="400" y2="42" class="dg-blue" />
-                    <line x1="280" y1="64" x2="280" y2="110" stroke-dasharray="5 4" class="dg-amber" />
-                  </g>
-                  <g font-size="14" text-anchor="middle">
-                    <text x="85" y="47" class="dg-text-teal">Orchestrator</text>
-                    <text x="280" y="47" fill="#fff">AgentCore</text>
-                    <text x="475" y="47" class="dg-text-blue">Sandbox</text>
-                    <text x="280" y="133" class="dg-text-amber">Redis · Temporal — session coordination</text>
-                  </g>
-                </svg>
+              <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: the orchestrator sends work through the AgentCore integration into an isolated sandbox; Redis and Temporal coordinate session state underneath.">
+                <div class="flow">
+                  <div class="flow-row">
+                    <div class="flow-box">Orchestrator</div>
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <div class="flow-box">AgentCore</div>
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <div class="flow-box">Sandbox</div>
+                  </div>
+                  <div class="flow-box flow-box--coord">Redis · Temporal — session coordination</div>
+                </div>
               </div>
-              <figcaption class="text-sm mt-1">Agent execution: orchestration stays separate from the sandbox; Redis and Temporal coordinate session state.</figcaption>
+              <figcaption class="text-sm mt-1">A request's path from orchestration to an isolated sandbox.</figcaption>
             </figure>
           )}
           {w.id === "nexus-dashboard" && (
             <figure class="mt-6">
-              <div class="diagram-scroll">
-                <svg role="img" aria-label="Diagram: a certificate authority signs services, and a leader-election framework coordinates one active instance with a standby." viewBox="0 0 560 170" class="diagram-svg">
-                  <g fill="none" stroke-width="1.5">
-                    <rect x="10" y="20" width="170" height="44" rx="6" class="dg-teal" />
-                    <rect x="240" y="20" width="150" height="44" rx="6" class="dg-blue" />
-                    <rect x="450" y="20" width="100" height="44" rx="6" class="dg-slate" />
-                    <rect x="240" y="110" width="150" height="36" rx="6" stroke-dasharray="5 4" class="dg-amber" />
-                    <line x1="180" y1="42" x2="240" y2="42" class="dg-teal" /><line x1="390" y1="42" x2="450" y2="42" class="dg-blue" />
-                    <line x1="315" y1="64" x2="315" y2="110" stroke-dasharray="5 4" class="dg-amber" />
-                  </g>
-                  <g font-size="14" text-anchor="middle">
-                    <text x="95" y="47" class="dg-text-teal">Certificate authority</text>
-                    <text x="315" y="47" class="dg-text-blue">Signed services</text>
-                    <text x="500" y="47" class="dg-text-slate">Devices</text>
-                    <text x="315" y="133" class="dg-text-amber">Leader election — active ⇄ standby</text>
-                  </g>
-                </svg>
+              <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: a certificate authority signs services, and a leader-election framework coordinates one active instance with a standby.">
+                <div class="flow">
+                  <div class="flow-row">
+                    <div class="flow-box">Certificate authority</div>
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <div class="flow-box">Signed services</div>
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <div class="flow-box flow-box--ext">Devices</div>
+                  </div>
+                  <div class="flow-box flow-box--coord">Leader election — active ⇄ standby</div>
+                </div>
               </div>
-              <figcaption class="text-sm mt-1">Trusted communication: certificates are created and signed automatically; one instance leads, one stands by.</figcaption>
+              <figcaption class="text-sm mt-1">How trust is established across the cluster.</figcaption>
             </figure>
           )}
           {w.id === "cloud-network-controller" && (
             <figure class="mt-6">
-              <div class="diagram-scroll">
-                <svg role="img" aria-label="Diagram: Terraform collects cloud configuration into a Dgraph graph database, which feeds the network model; the graph links resources to each other." viewBox="0 0 560 190" class="diagram-svg">
-                  <g fill="none" stroke-width="1.5">
-                    <rect x="10" y="20" width="150" height="44" rx="6" class="dg-teal" />
-                    <rect x="205" y="20" width="150" height="44" rx="6" class="dg-blue" />
-                    <rect x="400" y="20" width="150" height="44" rx="6" class="dg-amber" />
-                    <line x1="160" y1="42" x2="205" y2="42" class="dg-teal" /><line x1="355" y1="42" x2="400" y2="42" class="dg-blue" />
-                    <circle cx="280" cy="118" r="5" class="dg-fill-teal" /><circle cx="200" cy="150" r="5" class="dg-fill-blue" /><circle cx="360" cy="150" r="5" class="dg-fill-amber" /><circle cx="280" cy="165" r="5" class="dg-fill-slate" />
-                    <line x1="280" y1="118" x2="200" y2="150" class="dg-slate" /><line x1="280" y1="118" x2="360" y2="150" class="dg-slate" /><line x1="280" y1="118" x2="280" y2="165" class="dg-slate" />
-                  </g>
-                  <g font-size="14" text-anchor="middle">
-                    <text x="85" y="47" class="dg-text-teal">Terraform</text>
-                    <text x="280" y="47" class="dg-text-blue">Dgraph</text>
-                    <text x="475" y="47" class="dg-text-amber">Network model</text>
-                    <text x="280" y="92" class="dg-text-slate">collected resources, linked as a graph</text>
-                  </g>
-                </svg>
+              <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: Terraform collects cloud configuration into a Dgraph graph database, which feeds the network model; the graph links resources to each other.">
+                <div class="flow">
+                  <div class="flow-row">
+                    <div class="flow-box">Terraform</div>
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <div class="flow-box flow-box--state">Dgraph</div>
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <div class="flow-box flow-box--ext">Network model</div>
+                  </div>
+                  <div class="flow-box flow-box--state">Collected resources, linked as a graph</div>
+                </div>
               </div>
-              <figcaption class="text-sm mt-1">Configuration becomes a graph: collected Terraform resources and their relationships, available to the network model.</figcaption>
+              <figcaption class="text-sm mt-1">How configuration becomes a queryable graph.</figcaption>
             </figure>
           )}
 
           <h4 class="font-bold text-lg mt-4">Scope</h4>
           <p>{w.teamContext}</p>
 
-          <h4 class="font-bold text-lg mt-4">Outcome</h4>
+          <h4 class="font-bold text-lg mt-4">What changed</h4>
           <p>{w.outcome}</p>
 
-          <div class="flex flex-wrap gap-3 mt-6">
-            <a class="btn btn-sm btn-accent-custom" href="#contact">Get in touch</a>
-            <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-sm btn-outline">Résumé (PDF) — download</a>
-          </div>
+          {w.id === "ai-canvas" && (
+            <div class="flex flex-wrap gap-3 mt-6">
+              <a class="btn btn-sm btn-accent-custom" href={mailHref}>Get in touch</a>
+              <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-sm btn-outline">Résumé (PDF) — download</a>
+            </div>
+          )}
         </article>
       );
     })}
   </section>
 
   <!-- Independent projects: full stories -->
-  <section id="projects" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">04 · Side projects</p>
-    <h2 class="text-3xl w-full font-bold mb-4">Independent projects</h2>
+  <section id="projects" tabindex="-1" class="mb-12 scroll-mt-20">
+    <p class="section-eyebrow">Side projects</p>
+    <h2 class="text-3xl sm:text-4xl w-full font-bold mb-4">Independent projects</h2>
     <p class="mb-5">Two systems I designed and built end to end, chosen because each one forced a different hard problem: per-user state in a chat interface, and ranking without an LLM.</p>
 
     {projects.map((p) => (
       <article class="case-card mb-10 rounded-lg border border-base-300 p-5 sm:p-6 scroll-mt-20" id={p.id}>
         <h3 class="text-2xl font-bold">{p.title}</h3>
         <p class="tldr">{p.tldr}</p>
-        <p class="text-sm mb-2">{p.status}</p>
+        <p class="text-sm font-medium mb-2">{p.status}</p>
         <ul class="flex flex-wrap gap-2 mb-4">
           {p.chips.map((c) => (<li class="badge badge-outline">{c}</li>))}
         </ul>
@@ -220,107 +214,100 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
 
         {p.id === "1dotdev" && (
           <figure class="mt-6">
-            <div class="diagram-scroll">
-              <svg role="img" aria-label="Diagram: a WhatsApp message reaches a Node.js bridge, which verifies the sender, loads per-user state from SQLite, gets a model response, and replies through WhatsApp." viewBox="0 0 560 170" class="diagram-svg">
-                <g fill="none" stroke-width="1.5">
-                  <rect x="10" y="20" width="110" height="44" rx="6" class="dg-teal" />
-                  <rect x="160" y="20" width="110" height="44" rx="6" class="dg-blue" />
-                  <rect x="310" y="20" width="100" height="44" rx="6" class="dg-amber" />
-                  <rect x="450" y="20" width="100" height="44" rx="6" class="dg-teal" />
-                  <rect x="160" y="110" width="110" height="36" rx="6" stroke-dasharray="5 4" class="dg-slate" />
-                  <line x1="120" y1="42" x2="160" y2="42" class="dg-teal" /><line x1="270" y1="42" x2="310" y2="42" class="dg-blue" /><line x1="410" y1="42" x2="450" y2="42" class="dg-amber" />
-                  <line x1="215" y1="64" x2="215" y2="110" stroke-dasharray="5 4" class="dg-slate" />
-                </g>
-                <g font-size="14" text-anchor="middle">
-                  <text x="65" y="47" class="dg-text-teal">WhatsApp</text>
-                  <text x="215" y="47" class="dg-text-blue">Bridge</text>
-                  <text x="360" y="47" class="dg-text-amber">Model</text>
-                  <text x="500" y="47" class="dg-text-teal">Reply</text>
-                  <text x="215" y="133" class="dg-text-slate">SQLite — per-user state</text>
-                </g>
-              </svg>
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: a WhatsApp message reaches a Node.js bridge, which verifies the sender, loads per-user state from SQLite, gets a model response, and replies through WhatsApp.">
+              <div class="flow">
+                <div class="flow-row">
+                  <div class="flow-box">WhatsApp</div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box">Bridge</div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box">Model</div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box">Reply</div>
+                </div>
+                <div class="flow-box flow-box--state">SQLite — per-user state</div>
+              </div>
             </div>
-            <figcaption class="text-sm mt-1">Message flow: webhook → sender verification → per-user state → model response → reply.</figcaption>
+            <figcaption class="text-sm mt-1">One message's round trip.</figcaption>
           </figure>
         )}
         {p.id === "ai-systems-radar" && (
           <figure class="mt-6">
-            <div class="diagram-scroll">
-              <svg role="img" aria-label="Diagram: public sources are deduplicated, clustered and ranked with TF-IDF, then published as an attributed dated digest through GitHub Actions." viewBox="0 0 560 170" class="diagram-svg">
-                <g fill="none" stroke-width="1.5">
-                  <rect x="10" y="20" width="110" height="44" rx="6" class="dg-slate" />
-                  <rect x="160" y="20" width="130" height="44" rx="6" class="dg-teal" />
-                  <rect x="330" y="20" width="100" height="44" rx="6" class="dg-blue" />
-                  <rect x="470" y="20" width="80" height="44" rx="6" class="dg-amber" />
-                  <line x1="120" y1="42" x2="160" y2="42" class="dg-slate" /><line x1="290" y1="42" x2="330" y2="42" class="dg-teal" /><line x1="430" y1="42" x2="470" y2="42" class="dg-blue" />
-                </g>
-                <g font-size="14" text-anchor="middle">
-                  <text x="65" y="47" class="dg-text-slate">Sources</text>
-                  <text x="225" y="47" class="dg-text-teal">Deduplicate</text>
-                  <text x="380" y="47" class="dg-text-blue">Cluster · rank</text>
-                  <text x="510" y="47" class="dg-text-amber">Digest</text>
-                </g>
-                <g font-size="13" text-anchor="middle">
-                  <text x="280" y="110" class="dg-text-slate">TF-IDF similarity, no LLM dependency</text>
-                  <text x="280" y="132" class="dg-text-slate">Published via GitHub Actions</text>
-                </g>
-              </svg>
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: public sources are deduplicated, clustered and ranked with TF-IDF, then published as an attributed dated digest through GitHub Actions.">
+              <div class="flow">
+                <div class="flow-row">
+                  <div class="flow-box flow-box--ext">Sources</div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box">Deduplicate</div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box">Cluster · rank</div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box">Digest</div>
+                </div>
+                <div class="flow-box flow-box--note">TF-IDF similarity · no LLM dependency · published via GitHub Actions</div>
+              </div>
             </div>
-            <figcaption class="text-sm mt-1">Pipeline: public sources → deduplicate, filter, cluster, select → attributed static digest.</figcaption>
+            <figcaption class="text-sm mt-1">From scattered sources to one ranked digest.</figcaption>
           </figure>
         )}
 
-        <h4 class="font-bold text-lg mt-4">Outcome</h4>
+        <h4 class="font-bold text-lg mt-4">What changed</h4>
         <p>{p.caseStudy.outcome}</p>
 
         {p.detail && (
           <p class="text-sm mt-4">Source includes: {p.detail.replace(/^The public source includes /, "")}</p>
         )}
 
-        {p.nextFocus && (
-          <p class="mt-2"><span class="font-bold">Next focus:</span> {p.nextFocus}</p>
-        )}
-
         <p class="mt-4">
           <a class="btn btn-sm btn-accent-custom" href={p.githubUrl} target="_blank" rel="noopener noreferrer">{p.title === "1DotDev" ? "Explore 1DotDev source ↗" : "Explore AI Systems Radar source ↗"}</a>
         </p>
+
+        {p.nextFocus && (
+          <p class="mt-2"><span class="font-bold">What I'm improving next:</span> {p.nextFocus}</p>
+        )}
       </article>
     ))}
-
-    <div class="flex flex-wrap gap-3">
-      <a class="btn btn-sm btn-accent-custom" href="#contact">Get in touch</a>
-      <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-sm btn-outline">Résumé (PDF) — download</a>
-    </div>
   </section>
 
   <!-- Experience: condensed timeline of all roles -->
-  <section id="experience" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">05 · Career history</p>
+  <section id="experience" tabindex="-1" class="mb-12 scroll-mt-20">
+    <p class="section-eyebrow">Career history</p>
     <h2 class="text-3xl w-full font-bold mb-4">Experience</h2>
 
     <ul class="relative border-l-2 border-base-300 pl-6 grid gap-5 mb-10">
       {experience.map((job) => {
         const cs = workCaseStudies.find((c) => c.id === job.id);
+        const early = job.id === "wordpress" || job.id === "circlelink";
         return (
           <li class="relative">
             <span aria-hidden="true" class="absolute -left-[1.95rem] top-1.5 h-3 w-3 rounded-full bg-base-content"></span>
-            <span class="font-bold">{job.role}</span> — {job.company} · {job.period}
-            {cs && (
-              <span> · <a href={`#${job.id}`}>See the {cs.title} case study ↑</a></span>
+            <h3 class="font-bold text-lg">{job.role}</h3>
+            <p class="text-sm font-medium">{job.company} · {job.period}
+              {cs && (
+                <span> · <a href={`#${job.id}`}>See the {cs.title} case study ↑</a></span>
+              )}
+            </p>
+            <ul class="flex flex-wrap gap-2 mt-2">
+              {job.chips.map((c) => (<li class="badge badge-outline">{c}</li>))}
+            </ul>
+            {early && (
+              <ul class="list-disc ml-5 mt-2 grid gap-1 text-sm">
+                {job.bullets.slice(0, 2).map((b) => (<li>{b}</li>))}
+              </ul>
             )}
           </li>
         );
       })}
     </ul>
 
-    <h3 class="text-2xl w-full font-bold mb-4">Education</h3>
+    <h3 class="text-xl w-full font-bold mb-4">Education</h3>
     <ul class="grid gap-2 mb-10">
       {education.map((e) => (
         <li><span class="font-bold">{e.degree} — {e.school}</span> · {e.year}</li>
       ))}
     </ul>
 
-    <h3 class="text-2xl w-full font-bold mb-4">Academic projects</h3>
+    <h3 class="text-xl w-full font-bold mb-4">Academic projects</h3>
     <ul class="list-disc ml-5 mb-4 grid gap-2">
       {academic.filter((a) => a.name.includes("FAQ Chatbot") || a.name.includes("Satellite Road Detection")).map((a) => (
         <li><span class="font-bold">{a.name}</span> — {a.description} ({a.tech})</li>
@@ -330,54 +317,56 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
   </section>
 
   <!-- Skills -->
-  <section id="skills" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">06 · Toolkit</p>
+  <section id="skills" tabindex="-1" class="mb-12 scroll-mt-20">
+    <p class="section-eyebrow">Toolkit</p>
     <h2 class="text-3xl w-full font-bold mb-4">Skills</h2>
-    <p class="mb-5">Core is what the case studies and projects above actually use; working knowledge is the rest of the toolkit.</p>
-    {skills.map((cat) => (
-      <div class="mb-8 rounded-lg border border-base-300 p-5">
-        <h3 class="font-bold text-xl">{cat.world}</h3>
-        <p class="text-sm mb-4">{cat.sub}</p>
-        <h4 class="font-semibold mb-2">Core</h4>
-        {cat.groups.filter((g) => g.tier === "core").map((g) => (
-          <div class="mb-3">
-            <h5 class="font-semibold">{g.heading}</h5>
-            <ul class="flex flex-wrap gap-2">
-              {g.items.map((item) => (<li class="badge badge-outline">{item}</li>))}
-            </ul>
-          </div>
-        ))}
-        <h4 class="font-semibold mt-4 mb-2">Working knowledge</h4>
-        {cat.groups.filter((g) => g.tier === "working").map((g) => (
-          <div class="mb-3">
-            <h5 class="font-semibold">{g.heading}</h5>
-            <ul class="flex flex-wrap gap-2">
-              {g.items.map((item) => (<li class="badge badge-outline">{item}</li>))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    ))}
+    <p class="mb-5">Filled badges are the core toolkit — what the case studies and projects above actually use. Outlined badges are working knowledge.</p>
+    {skills.map((cat) => {
+      const merged: { heading: string; items: { name: string; core: boolean }[] }[] = [];
+      for (const g of cat.groups) {
+        let m = merged.find((x) => x.heading === g.heading);
+        if (!m) { m = { heading: g.heading, items: [] }; merged.push(m); }
+        for (const item of g.items) m.items.push({ name: item, core: g.tier === "core" });
+      }
+      return (
+        <div class="case-card mb-8 rounded-lg border border-base-300 p-5">
+          <h3 class="font-bold text-xl">{cat.world}</h3>
+          <p class="text-sm mb-4">{cat.sub}</p>
+          {merged.map((g) => (
+            <div class="mb-3">
+              <p class="font-semibold">{g.heading}</p>
+              <ul class="flex flex-wrap gap-2">
+                {g.items.map((item) => (
+                  <li class={item.core ? "badge badge-core" : "badge badge-outline"}>{item.name}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    })}
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="mt-10 scroll-mt-20">
-    <p class="section-eyebrow">07 · Contact</p>
+  <section id="contact" tabindex="-1" class="mt-10 scroll-mt-20">
+    <p class="section-eyebrow">Contact</p>
     <h2 class="text-3xl w-full font-bold mb-4">Get in touch</h2>
     <p class="mb-4">If you&rsquo;re hiring for agent infrastructure or Forward Deployed Engineer roles in the Bay Area, I&rsquo;d welcome a conversation.</p>
+    <p class="mb-4">Based in San Jose, CA. I&rsquo;m open to conversations now — email is the best way to reach me.</p>
     <p class="mb-4">Email: <a href={`mailto:${links.email}`}>{links.email}</a></p>
     <div class="flex flex-wrap gap-3">
-      <a class="btn btn-accent-custom" href={`mailto:${links.email}?subject=${encodeURIComponent(mailSubject)}`}>Email me</a>
-      <button id="copy-email" type="button" class="btn btn-outline" data-email={links.email} aria-live="polite">Copy email</button>
-      <a class="link self-center" href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a class="link self-center" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="btn btn-accent-custom" href={mailHref}>Email me</a>
+      <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-outline">Résumé (PDF) — download</a>
+      <button id="copy-email" type="button" class="btn btn-outline" data-email={links.email}>Copy email</button>
     </div>
+    <p class="mt-4 text-sm">Also on <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
     <p id="copy-status" class="sr-only" aria-live="polite"></p>
   </section>
 
   <script>
-    // Copy-email affordance (finding 24): announces via the
-    // aria-live status line so screen-reader users get feedback.
+    // Copy-email affordance: announces only via the #copy-status
+    // live region (finding 19) — the button itself carries no
+    // aria-live, and its label stays "Copy email" on failure.
     const copyBtn = document.getElementById("copy-email");
     const copyStatus = document.getElementById("copy-status");
     if (copyBtn) {
@@ -388,10 +377,8 @@ const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
           copyBtn.textContent = "Copied ✓";
           if (copyStatus) copyStatus.textContent = "Email address copied to clipboard.";
         } catch (e) {
-          copyBtn.textContent = email;
-          if (copyStatus) copyStatus.textContent = "Copy failed — the email address is shown on the button.";
+          if (copyStatus) copyStatus.textContent = "Copy failed — the email address is shown in the Contact section.";
         }
-        setTimeout(() => { copyBtn.textContent = "Copy email"; }, 2000);
       });
     }
   </script>
