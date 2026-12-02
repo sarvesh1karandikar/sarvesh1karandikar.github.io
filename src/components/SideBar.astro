@@ -1,21 +1,31 @@
 ---
 import SideBarFooter from "./SideBarFooter.astro";
 import SideBarMenu from "./SideBarMenu.astro";
+import { content } from "../data/content";
 const { sideBarActiveItemID } = Astro.props;
 ---
 
 <div class="drawer-side z-40">
   <label for="my-drawer" class="drawer-overlay"></label>
   <aside id="site-sidebar" aria-label="Site sidebar" class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+    <button
+      id="drawer-close"
+      type="button"
+      class="btn btn-square btn-ghost btn-sm self-end lg:hidden"
+      aria-label="Close menu"
+    >
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
     <div class="w-fit mx-auto mt-5 mb-6 text-center">
       <a href="/">
         <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
           <div class="w-[8.5rem] h-[8.5rem] rounded-full overflow-hidden">
-            <img src="/profile.jpg" alt="" width="200" height="200" fetchpriority="high" class="w-full h-full object-cover" />
+            <img src="/profile.jpg" alt="Sarvesh Karandikar" width="200" height="200" fetchpriority="high" class="w-full h-full object-cover" />
           </div>
         </div>
         <div class="mt-4 text-xl font-bold">Sarvesh Karandikar</div>
         <div class="text-sm">Senior Software Engineer, Cisco</div>
+        <div class="text-sm">{content.profile.location}</div>
       </a>
     </div>
     <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />

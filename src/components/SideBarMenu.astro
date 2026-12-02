@@ -3,25 +3,28 @@ import { content } from "../data/content";
 const { sideBarActiveItemID } = Astro.props;
 const activeClass = "nav-active";
 const sections = ["home", "career-arc", "how-i-work", "work", "projects", "experience", "skills", "contact"];
+const labels: Record<string, string> = {
+  home: "Home",
+  "career-arc": "Career Arc",
+  "how-i-work": "How I Work",
+  work: "Engineering Work",
+  projects: "Independent Projects",
+  experience: "Experience",
+  skills: "Skills",
+  contact: "Get in Touch",
+};
 ---
 
 <nav aria-label="Primary">
   <ul class="menu grow shrink menu-md overflow-y-auto">
-    <li><a class="py-3 text-base" data-section="home" href="/#home">Home</a></li>
-    <li><a class="py-3 text-base" data-section="career-arc" href="/#career-arc">Career Arc</a></li>
-    <li><a class="py-3 text-base" data-section="how-i-work" href="/#how-i-work">How I Work</a></li>
-    <li><a class="py-3 text-base" data-section="work" href="/#work">Engineering Work</a></li>
-    <li><a class="py-3 text-base" data-section="projects" href="/#projects">Projects</a></li>
-    <li><a class="py-3 text-base" data-section="experience" href="/#experience">Experience</a></li>
-    <li><a class="py-3 text-base" data-section="skills" href="/#skills">Skills</a></li>
-    <li><a class="py-3 text-base" data-section="contact" href="/#contact">Contact</a></li>
+    {sections.map((id) => (
+      <li><a class="py-3 text-base" data-section={id} href={`/#${id}`}>{labels[id]}</a></li>
+    ))}
     <li>
       <a
         class="py-3 text-base"
         href={content.links.resume}
-        download="Sarvesh-Karandikar-Resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer">Résumé (PDF) ↗</a
+        download="Sarvesh-Karandikar-Resume.pdf">Résumé (PDF) ↗</a
       >
     </li>
   </ul>
@@ -31,14 +34,16 @@ const sections = ["home", "career-arc", "how-i-work", "work", "projects", "exper
   // Scroll-spy (finding 2): the section in view owns the active
   // nav item. Menu links carry no id attributes, so section IDs
   // are the single canonical anchors and getElementById can no
-  // longer hit the wrong element.
+  // longer hit the wrong element. Same-page sections use
+  // aria-current="true" (finding 23). A scroll fallback covers
+  // short sections the observer band can miss (finding 18).
   const links = Array.from(document.querySelectorAll("[data-section]"));
   const setActive = (id) => {
     links.forEach((link) => {
       const isActive = link.getAttribute("data-section") === id;
       link.classList.toggle(activeClass, isActive);
       if (isActive) {
-        link.setAttribute("aria-current", "page");
+        link.setAttribute("aria-current", "true");
       } else {
         link.removeAttribute("aria-current");
       }
@@ -47,8 +52,8 @@ const sections = ["home", "career-arc", "how-i-work", "work", "projects", "exper
   const targets = sections
     .map((id) => document.getElementById(id))
     .filter((el) => el !== null);
+  let current = sideBarActiveItemID || "home";
   if ("IntersectionObserver" in window && targets.length > 0) {
-    let current = sideBarActiveItemID || "home";
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -58,11 +63,31 @@ const sections = ["home", "career-arc", "how-i-work", "work", "projects", "exper
           }
         });
       },
-      { rootMargin: "-20% 0px -70% 0px" }
+      { rootMargin: "-15% 0px -65% 0px" }
     );
     targets.forEach((el) => observer.observe(el));
     setActive(current);
   } else {
-    setActive(sideBarActiveItemID || "home");
+    setActive(current);
   }
+  // Scroll fallback: pick the last section whose top is above
+  // 30% of the viewport, so short sections still register.
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const line = window.innerHeight * 0.3;
+      let last = null;
+      targets.forEach((el) => {
+        if (el.getBoundingClientRect().top <= line) last = el.id;
+      });
+      if (last && last !== current) {
+        current = last;
+        setActive(current);
+      }
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
 </script>
