@@ -1,25 +1,67 @@
 ---
 import { content } from "../data/content";
 const { sideBarActiveItemID } = Astro.props;
-const activeClass = "bg-base-300"; // For primary color replace with `active` class
+const activeClass = "nav-active";
+const sections = ["home", "how-i-work", "work", "projects", "experience", "skills", "contact"];
 ---
 
-<ul class="menu grow shrink menu-md overflow-y-auto">
-    <li><a class="py-3 text-base" id="home" href="/#home">Home</a></li>
-    <li><a class="py-3 text-base" id="work" href="/#work">Engineering Work</a></li>
-    <li><a class="py-3 text-base" id="projects" href="/#projects">Projects</a></li>
-    <li><a class="py-3 text-base" id="experience" href="/#experience">Experience</a></li>
-    <li><a class="py-3 text-base" id="contact" href="/#contact">Contact</a></li>
+<nav aria-label="Primary">
+  <ul class="menu grow shrink menu-md overflow-y-auto">
+    <li><a class="py-3 text-base" data-section="home" href="/#home">Home</a></li>
+    <li><a class="py-3 text-base" data-section="how-i-work" href="/#how-i-work">How I Work</a></li>
+    <li><a class="py-3 text-base" data-section="work" href="/#work">Engineering Work</a></li>
+    <li><a class="py-3 text-base" data-section="projects" href="/#projects">Projects</a></li>
+    <li><a class="py-3 text-base" data-section="experience" href="/#experience">Experience</a></li>
+    <li><a class="py-3 text-base" data-section="skills" href="/#skills">Skills</a></li>
+    <li><a class="py-3 text-base" data-section="contact" href="/#contact">Contact</a></li>
     <li>
-        <a
-            class="py-3 text-base"
-            href={content.links.resume}
-            target="_blank">Résumé (PDF)</a
-        >
+      <a
+        class="py-3 text-base"
+        href={content.links.resume}
+        download="Sarvesh-Karandikar-Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer">Résumé (PDF) ↗</a
+      >
     </li>
-</ul>
+  </ul>
+</nav>
 
-<script define:vars={{ sideBarActiveItemID: sideBarActiveItemID, activeClass: activeClass }}>
-const activeItemElem = document.getElementById(sideBarActiveItemID);
-activeItemElem && activeItemElem.classList.add(activeClass);
+<script define:vars={{ sideBarActiveItemID: sideBarActiveItemID, activeClass: activeClass, sections: sections }}>
+  // Scroll-spy (finding 2): the section in view owns the active
+  // nav item. Menu links carry no id attributes, so section IDs
+  // are the single canonical anchors and getElementById can no
+  // longer hit the wrong element.
+  const links = Array.from(document.querySelectorAll("[data-section]"));
+  const setActive = (id) => {
+    links.forEach((link) => {
+      const isActive = link.getAttribute("data-section") === id;
+      link.classList.toggle(activeClass, isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+  const targets = sections
+    .map((id) => document.getElementById(id))
+    .filter((el) => el !== null);
+  if ("IntersectionObserver" in window && targets.length > 0) {
+    let current = sideBarActiveItemID || "home";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            current = entry.target.id;
+            setActive(current);
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" }
+    );
+    targets.forEach((el) => observer.observe(el));
+    setActive(current);
+  } else {
+    setActive(sideBarActiveItemID || "home");
+  }
 </script>
