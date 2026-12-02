@@ -1,3 +1,5 @@
+@import "@fontsource-variable/space-grotesk";
+
 /* Site accent: deep teal. Spent on section markers, the primary
    CTA, the "Featured work" marker, the active nav item, diagram
    strokes, and link hovers — kept to one accent so it reads as
@@ -7,14 +9,21 @@
   --site-accent-dark: #0d5c56;
   --site-blue: #2563eb;
   --site-amber: #b45309;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
 }
 
 /* Lighter accent on dark backgrounds so teal text keeps
-   contrast (new finding N9): teal-400 on the dark theme. */
+   contrast: teal-400 on the dark theme. */
 [data-theme="dark"] {
   --site-accent: #2dd4bf;
   --site-blue: #60a5fa;
   --site-amber: #f59e0b;
+}
+
+/* Distinctive display face for headings (finding 13):
+   a grotesque for h1/h2/h3, system sans for body. */
+h1, h2, h3 {
+  font-family: var(--font-display);
 }
 
 /* Skip link: visually hidden until focused (finding 13). */
@@ -34,7 +43,8 @@
 }
 
 /* Section eyebrow + rule (finding 3): hierarchy carried by a
-   numbered teal marker, not size and weight alone. */
+   teal marker, not size and weight alone. Numbers dropped
+   (finding 34) — sections are navigable, not steps. */
 .section-eyebrow {
   font-size: 0.8rem;
   font-weight: 700;
@@ -53,26 +63,49 @@
 }
 
 /* Active sidebar nav item (findings 2, 25): visible background,
-   bold weight, and an accent bar — not a ~4-point lightness shift. */
+   bold weight, and an accent bar — not a ~4-point lightness shift.
+   Text uses the darker accent in light mode so the pair clears
+   WCAG AA against the real --b3 (finding 38). */
 .nav-active {
   background-color: var(--b3, #d6d3d1) !important;
   font-weight: 700;
-  color: var(--site-accent);
+  color: var(--site-accent-dark);
   box-shadow: inset 4px 0 0 var(--site-accent);
+}
+[data-theme="dark"] .nav-active {
+  color: var(--site-accent);
 }
 
 /* Inline links: distinguishable from body text everywhere
    (finding 10) — underline, accent on hover. */
-main a:not(.btn):not(.badge) {
+main a:not(.btn):not(.badge):not(.chip-link) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-main a:not(.btn):not(.badge):hover {
+main a:not(.btn):not(.badge):not(.chip-link):hover {
   color: var(--site-accent);
 }
 
-/* Primary CTA: the single accent button (finding 9). Kept on
-   the dark teal in both themes — white on #0f766e is ~5.9:1. */
+/* "On this page" jump list as a pill row (finding 27), with
+   44px tap targets. */
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--b3, #d6d3d1);
+  border-radius: 9999px;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.chip-link:hover {
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+}
+
+/* Primary CTA: the single accent button (finding 9).
+   Dark theme gets the brighter teal with dark text so the pair
+   keeps contrast (finding 35) — white on #0f766e is ~5.9:1. */
 .btn-accent-custom {
   background-color: #0f766e;
   border-color: #0f766e;
@@ -82,9 +115,22 @@ main a:not(.btn):not(.badge):hover {
   background-color: #0d5c56;
   border-color: #0d5c56;
 }
+[data-theme="dark"] .btn-accent-custom {
+  background-color: #2dd4bf;
+  border-color: #2dd4bf;
+  color: #042f2e;
+}
+[data-theme="dark"] .btn-accent-custom:hover {
+  background-color: #5eead4;
+  border-color: #5eead4;
+}
 
-/* Case-study / project cards: subtle hover feedback (finding 33). */
+/* Case-study / project / skills cards: a filled surface distinct
+   from the page plus a resting shadow (finding 13), and hover
+   feedback (finding 33). */
 .case-card {
+  background-color: var(--b2, #f2f2f2);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .case-card:hover {
@@ -92,29 +138,98 @@ main a:not(.btn):not(.badge):hover {
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
 }
 
-/* Diagrams: horizontal scroll on narrow screens so labels stay
-   legible (finding 4); colour-coded strokes via theme-aware
-   variables so each diagram reads differently. */
+/* Core-skill badges: filled with the accent, vs outline badges
+   for working knowledge (finding 9). */
+.badge-core {
+  background-color: var(--site-accent);
+  border-color: var(--site-accent);
+  color: #fff;
+}
+[data-theme="dark"] .badge-core {
+  color: #042f2e;
+}
+
+/* Diagram legend dots (finding 12). */
+.legend-dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  vertical-align: middle;
+}
+
+/* Diagrams as HTML flows (findings 4, 6, 12): stacked vertical
+   below 560px, horizontal above — no min-width, no sideways
+   scroll on phones. One meaning per colour everywhere:
+   teal = main flow, blue = stored state, amber = coordination,
+   grey = outside the system. No solid fills. */
 .diagram-scroll {
   overflow-x: auto;
 }
-.diagram-svg {
-  width: 100%;
-  height: auto;
-  min-width: 480px;
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
-.diagram-svg .dg-teal { stroke: var(--site-accent); }
-.diagram-svg .dg-blue { stroke: var(--site-blue); }
-.diagram-svg .dg-amber { stroke: var(--site-amber); }
-.diagram-svg .dg-slate { stroke: currentColor; }
-.diagram-svg .dg-fill-teal { fill: var(--site-accent); stroke: none; }
-.diagram-svg .dg-fill-blue { fill: var(--site-blue); stroke: none; }
-.diagram-svg .dg-fill-amber { fill: var(--site-amber); stroke: none; }
-.diagram-svg .dg-fill-slate { fill: currentColor; stroke: none; }
-.diagram-svg .dg-text-teal { fill: var(--site-accent); }
-.diagram-svg .dg-text-blue { fill: var(--site-blue); }
-.diagram-svg .dg-text-amber { fill: var(--site-amber); }
-.diagram-svg .dg-text-slate { fill: currentColor; }
+.flow-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.flow-box {
+  border: 1.5px solid var(--site-accent);
+  color: var(--site-accent);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.flow-box--state {
+  border-color: var(--site-blue);
+  color: var(--site-blue);
+  border-style: dashed;
+}
+.flow-box--coord {
+  border-color: var(--site-amber);
+  color: var(--site-amber);
+  border-style: dashed;
+}
+.flow-box--ext {
+  border-color: currentColor;
+  color: inherit;
+  opacity: 0.75;
+}
+.flow-box--note {
+  border-color: currentColor;
+  border-style: dashed;
+  color: inherit;
+  opacity: 0.75;
+}
+.flow-arrow {
+  text-align: center;
+  color: var(--site-accent);
+  font-weight: 700;
+  transform: rotate(90deg);
+}
+@media (min-width: 560px) {
+  .flow-row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .flow-row .flow-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .flow-arrow {
+    transform: none;
+    flex: 0 0 auto;
+  }
+}
 
 /* Theme toggle: show the sun icon on dark, the moon on light. */
 .theme-toggle .icon-sun { display: none; }
@@ -125,4 +240,13 @@ main a:not(.btn):not(.badge):hover {
 :focus-visible {
   outline: 2px solid var(--site-accent);
   outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences (finding 23). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }
