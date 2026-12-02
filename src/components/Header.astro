@@ -26,12 +26,10 @@ const mailHref = `mailto:${content.links.email}?subject=${encodeURIComponent(mai
             </svg>
           </button>
           <noscript>
-            <style>{`#menu-toggle{display:none}#menu-toggle-fallback{display:inline-flex}`}</style>
             <label
               id="menu-toggle-fallback"
               for="my-drawer"
               class="btn btn-square btn-ghost"
-              style="display:none"
               aria-label="Open menu"
             >
               <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"
@@ -58,6 +56,10 @@ const mailHref = `mailto:${content.links.email}?subject=${encodeURIComponent(mai
 </header>
 
 <script>
+  // Mark JS as available: the JS hamburger is hidden by default
+  // in CSS and only shown when this class exists, so without JS
+  // the <noscript> label fallback is the one visible control.
+  document.documentElement.classList.add("js");
   // Real keyboard-operable menu button (finding 3): toggles the
   // DaisyUI drawer checkbox, keeps aria-expanded in sync, moves
   // focus into the drawer on open and back on close / Escape.

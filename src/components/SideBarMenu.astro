@@ -41,7 +41,12 @@ const labels: Record<string, string> = {
   const setActive = (id) => {
     links.forEach((link) => {
       const isActive = link.getAttribute("data-section") === id;
-      link.classList.toggle(activeClass, isActive);
+      // Jump-list chips highlight with chip-active; sidebar links
+      // with nav-active (finding 18).
+      const cls = link.classList.contains("chip-link")
+        ? "chip-active"
+        : activeClass;
+      link.classList.toggle(cls, isActive);
       if (isActive) {
         link.setAttribute("aria-current", "true");
       } else {

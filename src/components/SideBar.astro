@@ -23,10 +23,11 @@ const { sideBarActiveItemID } = Astro.props;
             <img src="/profile.jpg" alt="Sarvesh Karandikar" width="200" height="200" fetchpriority="high" class="w-full h-full object-cover" />
           </div>
         </div>
-        <div class="mt-4 text-xl font-bold">Sarvesh Karandikar</div>
+        <div class="mt-4 text-xl font-bold font-display">Sarvesh Karandikar</div>
         <div class="text-sm">Senior Software Engineer, Cisco</div>
         <div class="text-sm">{content.profile.location}</div>
       </a>
+      <div class="text-sm mt-2"><a href={`mailto:${content.links.email}`}>{content.links.email}</a></div>
     </div>
     <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
     <SideBarFooter />
