@@ -1,0 +1,24 @@
+---
+import SideBarFooter from "./SideBarFooter.astro";
+import SideBarMenu from "./SideBarMenu.astro";
+const { sideBarActiveItemID } = Astro.props;
+---
+
+<div class="drawer-side z-40">
+  <label for="my-drawer" class="drawer-overlay"></label>
+  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+    <div class="w-fit mx-auto mt-5 mb-6 text-center">
+      <a href="/">
+        <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
+          <div class="w-[8.5rem] h-[8.5rem] rounded-full bg-primary text-primary-content flex items-center justify-center text-5xl font-bold">
+            SK
+          </div>
+        </div>
+        <div class="mt-4 text-xl font-bold">Sarvesh Karandikar</div>
+        <div class="text-sm opacity-75">Senior Software Engineer, Cisco</div>
+      </a>
+    </div>
+    <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
+    <SideBarFooter />
+  </aside>
+</div>
