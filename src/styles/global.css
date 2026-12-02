@@ -1,14 +1,27 @@
-@import "@fontsource-variable/space-grotesk";
+/* Space Grotesk Variable, latin subset only (public/fonts/ copy of
+   the @fontsource-variable file — the latin-ext and vietnamese
+   subsets are never needed on this page, so they are not shipped).
+   unicode-range matches the package's latin @font-face. */
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* Site accent: deep teal. Spent on section markers, the primary
    CTA, the "Featured work" marker, the active nav item, diagram
    strokes, and link hovers — kept to one accent so it reads as
-   an identity, not decoration. */
+   an identity, not decoration. Light-mode values are the darker
+   steps (#0d5c56 / #1d4ed8 / #92400e) so text set in them clears
+   WCAG AA on the card surface (finding 8). */
 :root {
-  --site-accent: #0f766e;
+  --site-accent: #0d5c56;
   --site-accent-dark: #0d5c56;
-  --site-blue: #2563eb;
-  --site-amber: #b45309;
+  --site-blue: #1d4ed8;
+  --site-amber: #92400e;
   --font-display: "Space Grotesk Variable", system-ui, sans-serif;
 }
 
@@ -21,9 +34,23 @@
 }
 
 /* Distinctive display face for headings (finding 13):
-   a grotesque for h1/h2/h3, system sans for body. */
-h1, h2, h3 {
+   a grotesque for h1/h2/h3/h4, system sans for body. */
+h1, h2, h3, h4 {
   font-family: var(--font-display);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Menu toggle visibility (finding 11): the JS hamburger is
+   hidden until JS adds .js to <html>; without JS the <noscript>
+   label fallback is the visible control. No inline styles, no
+   template syntax — plain CSS only. */
+#menu-toggle {
+  display: none;
+}
+html.js #menu-toggle {
+  display: inline-flex;
 }
 
 /* Skip link: visually hidden until focused (finding 13). */
@@ -103,6 +130,14 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
   color: var(--site-accent);
 }
 
+/* Active jump-list chip (finding 18): scroll-spy highlights the
+   "On this page" chip for the section in view. */
+.chip-active {
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+  font-weight: 700;
+}
+
 /* Primary CTA: the single accent button (finding 9).
    Dark theme gets the brighter teal with dark text so the pair
    keeps contrast (finding 35) — white on #0f766e is ~5.9:1. */
@@ -125,17 +160,42 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
   border-color: #5eead4;
 }
 
-/* Case-study / project / skills cards: a filled surface distinct
-   from the page plus a resting shadow (finding 13), and hover
-   feedback (finding 33). */
+/* Case-study / project / skills cards: a decisively distinct
+   surface from the page plus a real resting shadow (finding 6),
+   and hover feedback (finding 33). Light card #d8d8d8 is 1.43:1
+   vs the white page; dark card #2e3844 is 1.33:1 vs #1d232a.
+   Borders are explicit (not --b3) so the edge reads in both
+   themes; dark mode gets a light-tinted shadow, since a black
+   shadow on a near-black page is invisible. */
 .case-card {
-  background-color: var(--b2, #f2f2f2);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
+  background-color: #d8d8d8;
+  border: 1px solid #bfbfbf;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 16px rgb(0 0 0 / 0.08);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+[data-theme="dark"] .case-card {
+  background-color: #2e3844;
+  border-color: #5b6b7f;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 4px 16px rgb(255 255 255 / 0.05);
 }
 .case-card:hover {
   border-color: var(--site-accent);
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+[data-theme="dark"] .case-card:hover {
+  box-shadow: 0 2px 12px rgb(255 255 255 / 0.08);
+}
+
+/* Pin badge/button radii (finding 14): DaisyUI's lofi theme
+   sets near-square radii and its dark theme fully rounded ones,
+   so a theme toggle reshaped components. One radius everywhere. */
+[data-theme="lofi"] .btn:not(.btn-circle),
+[data-theme="dark"] .btn:not(.btn-circle) {
+  border-radius: 0.5rem;
+}
+[data-theme="lofi"] .badge,
+[data-theme="dark"] .badge {
+  border-radius: 0.5rem;
 }
 
 /* Core-skill badges: filled with the accent, vs outline badges
@@ -160,12 +220,12 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
 
 /* Diagrams as HTML flows (findings 4, 6, 12): stacked vertical
    below 560px, horizontal above — no min-width, no sideways
-   scroll on phones. One meaning per colour everywhere:
+   scroll on phones, so the wrappers are not focusable regions
+   (finding 13). One meaning per colour everywhere:
    teal = main flow, blue = stored state, amber = coordination,
-   grey = outside the system. No solid fills. */
-.diagram-scroll {
-  overflow-x: auto;
-}
+   grey = outside the system. No solid fills. Outside-system
+   boxes use explicit muted colours, not opacity — opacity on
+   text drops the contrast below AA. */
 .flow {
   display: flex;
   flex-direction: column;
@@ -197,21 +257,23 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
   border-style: dashed;
 }
 .flow-box--ext {
-  border-color: currentColor;
-  color: inherit;
-  opacity: 0.75;
+  border-color: #4b5563;
+  color: #4b5563;
 }
-.flow-box--note {
-  border-color: currentColor;
-  border-style: dashed;
-  color: inherit;
-  opacity: 0.75;
+[data-theme="dark"] .flow-box--ext {
+  border-color: #9ca3af;
+  color: #9ca3af;
 }
+/* Arrows are real glyphs from CSS, not a rotated character
+   (finding 14): down in the stacked layout, right above 560px. */
 .flow-arrow {
   text-align: center;
   color: var(--site-accent);
   font-weight: 700;
-  transform: rotate(90deg);
+  line-height: 1;
+}
+.flow-arrow::before {
+  content: "\2193";
 }
 @media (min-width: 560px) {
   .flow-row {
@@ -226,8 +288,10 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
     min-height: 44px;
   }
   .flow-arrow {
-    transform: none;
     flex: 0 0 auto;
+  }
+  .flow-arrow::before {
+    content: "\2192";
   }
 }
 
