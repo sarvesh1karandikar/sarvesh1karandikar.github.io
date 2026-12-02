@@ -6,16 +6,16 @@ const { sideBarActiveItemID } = Astro.props;
 
 <div class="drawer-side z-40">
   <label for="my-drawer" class="drawer-overlay"></label>
-  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+  <aside id="site-sidebar" class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
     <div class="w-fit mx-auto mt-5 mb-6 text-center">
       <a href="/">
         <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
           <div class="w-[8.5rem] h-[8.5rem] rounded-full overflow-hidden">
-            <img src="/profile.jpg" alt="Sarvesh Karandikar" class="w-full h-full object-cover" />
+            <img src="/profile.jpg" alt="" width="200" height="200" fetchpriority="high" class="w-full h-full object-cover" />
           </div>
         </div>
         <div class="mt-4 text-xl font-bold">Sarvesh Karandikar</div>
-        <div class="text-sm opacity-75">Senior Software Engineer, Cisco</div>
+        <div class="text-sm">Senior Software Engineer, Cisco</div>
       </a>
     </div>
     <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
