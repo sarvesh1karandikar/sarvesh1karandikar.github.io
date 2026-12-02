@@ -17,6 +17,9 @@ const { title, description, image = '/social-preview.png', ogType = 'website' } 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={Astro.url} />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d232a" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Primary Meta Tags -->
@@ -30,6 +33,9 @@ const { title, description, image = '/social-preview.png', ogType = 'website' } 
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sarvesh Karandikar — Senior Software Engineer at Cisco" />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
