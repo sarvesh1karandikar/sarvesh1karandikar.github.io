@@ -2,7 +2,6 @@
   "dependencies": {
     "@astrojs/mdx": "^2.0.3",
     "@astrojs/tailwind": "^5.0.3",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
     "astro": "^4.0.2",
     "daisyui": "^4.4.10",
     "dayjs": "^1.11.9",
