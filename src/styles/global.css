@@ -71,7 +71,11 @@ html.js #menu-toggle {
 
 /* Section eyebrow + rule (finding 3): hierarchy carried by a
    teal marker, not size and weight alone. Numbers dropped
-   (finding 34) — sections are navigable, not steps. */
+   (finding 34) — sections are navigable, not steps.
+   Eyebrows are tiered to match their H2 tier (run 5, finding 10):
+   major sections get a larger, wider-tracked eyebrow; minor
+   sections (24px H2s) get a smaller, lighter one — so the
+   eyebrow itself carries hierarchy instead of being byte-identical. */
 .section-eyebrow {
   font-size: 0.8rem;
   font-weight: 700;
@@ -79,6 +83,16 @@ html.js #menu-toggle {
   text-transform: uppercase;
   color: var(--site-accent);
   margin-bottom: 0.25rem;
+}
+.section-eyebrow--major {
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.section-eyebrow--minor {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 /* Outcome TL;DR under each case-study / project title. */
@@ -92,7 +106,14 @@ html.js #menu-toggle {
 /* Active sidebar nav item (findings 2, 25): visible background,
    bold weight, and an accent bar — not a ~4-point lightness shift.
    Text uses the darker accent in light mode so the pair clears
-   WCAG AA against the real --b3 (finding 38). */
+   WCAG AA against the real --b3 (finding 38).
+   NOTE (run 5): the ONLY other .nav-active rule in this file is
+   the [data-theme="dark"] one directly below — it is dark-scoped,
+   not an unscoped duplicate. The light rule's colour is
+   --site-accent-dark (#0d5c56): 6.23:1 on the real --b3 #E6E5E5,
+   9.48:1 in dark mode. Do not "fix" the dark rule by deleting it;
+   a grep that matches only the tail of the selector below will
+   misread it as a duplicate — check the full selector. */
 .nav-active {
   background-color: var(--b3, #d6d3d1) !important;
   font-weight: 700;
@@ -100,6 +121,7 @@ html.js #menu-toggle {
   box-shadow: inset 4px 0 0 var(--site-accent);
 }
 [data-theme="dark"] .nav-active {
+  /* Dark-theme rule (scoped): bright accent on the dark surface. */
   color: var(--site-accent);
 }
 
@@ -164,9 +186,13 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
    surface from the page plus a real resting shadow (finding 6),
    and hover feedback (finding 33). Light card #d8d8d8 is 1.43:1
    vs the white page; dark card #2e3844 is 1.33:1 vs #1d232a.
-   Borders are explicit (not --b3) so the edge reads in both
-   themes; dark mode gets a light-tinted shadow, since a black
-   shadow on a near-black page is invisible. */
+   Run 5: the dark card fill is deliberately NOT lightened
+   further — lightening it to ~1.6:1 vs the page drops the
+   diagram text below AA (blue 3.66:1, ext grey 3.67:1 on a
+   1.70:1 card). Separation in dark mode is carried by the
+   border instead: #7488a3 is 3.28:1 vs the card and 4.37:1 vs
+   the page, plus a light-tinted shadow. Borders are explicit
+   (not --b3) so the edge reads in both themes. */
 .case-card {
   background-color: #d8d8d8;
   border: 1px solid #bfbfbf;
@@ -175,7 +201,7 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
 }
 [data-theme="dark"] .case-card {
   background-color: #2e3844;
-  border-color: #5b6b7f;
+  border-color: #7488a3;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 4px 16px rgb(255 255 255 / 0.05);
 }
 .case-card:hover {
@@ -209,13 +235,21 @@ main a:not(.btn):not(.badge):not(.chip-link):hover {
   color: #042f2e;
 }
 
-/* Diagram legend dots (finding 12). */
+/* Diagram legend dots (finding 12). The "outside the system"
+   dot uses the same theme-dependent colour as the --ext flow
+   boxes (run 5, finding 14) — not a hardcoded hex. */
 .legend-dot {
   display: inline-block;
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 9999px;
   vertical-align: middle;
+}
+.legend-dot--ext {
+  background: #4b5563;
+}
+[data-theme="dark"] .legend-dot--ext {
+  background: #9ca3af;
 }
 
 /* Diagrams as HTML flows (findings 4, 6, 12): stacked vertical
