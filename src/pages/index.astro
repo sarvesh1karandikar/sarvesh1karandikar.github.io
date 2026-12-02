@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HorizontalCard from "../components/HorizontalCard.astro";
+import { content } from "../data/content";
+
+const { profile, links, workCaseStudies, projects } = content;
+const featuredWork = workCaseStudies;
+---
+
+<BaseLayout sideBarActiveItemID="home">
+  <div class="pb-12 mt-5">
+    <div class="text-xl py-1">{profile.name} / {profile.role}</div>
+    <div class="text-5xl font-bold">{profile.headline}</div>
+    <div class="py-2">
+      <p class="text-lg">{profile.intro}</p>
+    </div>
+    <div class="mt-8">
+      <a class="btn" href="/work">Explore engineering work</a>
+      <a href={links.resume} target="_blank" class="btn btn-outline ml-5">Résumé (PDF)</a>
+    </div>
+  </div>
+
+  <div class="mb-10">
+    <div class="text-3xl w-full font-bold mb-2">My experience</div>
+    <ul class="grid gap-2">
+      {profile.timeline.map((t) => (
+        <li><span class="font-bold">{t.period}</span> — {t.label}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div>
+    <div class="text-3xl w-full font-bold mb-2">Engineering work</div>
+    <p class="mb-5">Building systems for AI and cloud infrastructure — agent execution, platform coordination, and cloud networking.</p>
+  </div>
+
+  {featuredWork.map((w, i) => (
+    <>
+      <HorizontalCard
+        title={`${w.title} — ${w.subtitle}`}
+        desc={w.problem}
+        url={`/work/${w.id}`}
+        target="_self"
+        badge={i === 0 ? "Featured" : undefined}
+      />
+      <div class="divider my-0"></div>
+    </>
+  ))}
+
+  <div>
+    <div class="text-3xl w-full font-bold mb-5 mt-10">Independent projects</div>
+    <p class="mb-5">Two systems, built end to end.</p>
+  </div>
+
+  {projects.map((p) => (
+    <>
+      <HorizontalCard
+        title={p.title}
+        desc={p.description}
+        url="/projects"
+        target="_self"
+        badge={p.status}
+      />
+      <div class="divider my-0"></div>
+    </>
+  ))}
+
+  <div>
+    <div class="text-3xl w-full font-bold mb-5 mt-10">How I work</div>
+    <p class="mb-5">I test what happens when things fail. In AI Canvas, I terminated orchestrator pods during active queries to examine session continuity and routing. A successful request is only one part of the story.</p>
+    <ul class="grid gap-4">
+      {profile.principles.map((pr) => (
+        <li>
+          <h3 class="font-bold text-xl">{pr.title}</h3>
+          <p>{pr.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="mt-10">
+    <div class="text-3xl w-full font-bold mb-2">Get in touch</div>
+    <p class="mb-4">I&rsquo;m happy to talk about software, infrastructure, and AI.</p>
+    <a class="btn" href={`mailto:${links.email}`}>{links.email}</a>
+    <a href={links.github} target="_blank" class="btn btn-outline ml-5">GitHub</a>
+    <a href={links.linkedin} target="_blank" class="btn btn-outline ml-5">LinkedIn</a>
+  </div>
+</BaseLayout>
