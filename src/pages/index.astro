@@ -48,7 +48,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
 
   <!-- Career arc -->
   <section id="career-arc" tabindex="-1" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">At a glance</p>
+    <p class="section-eyebrow section-eyebrow--minor">At a glance</p>
     <h2 class="text-2xl w-full font-semibold mb-4">Career arc</h2>
     <ul class="relative border-l-2 border-base-300 pl-6 grid gap-4">
       {profile.timeline.map((t) => (
@@ -62,7 +62,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
 
   <!-- How I work -->
   <section id="how-i-work" tabindex="-1" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">Principles</p>
+    <p class="section-eyebrow section-eyebrow--minor">Principles</p>
     <h2 class="text-2xl w-full font-semibold mb-4">How I work</h2>
     <p class="mb-5">Three principles guide how I build: make the boundaries explicit, treat state as part of the design, and test what happens when things fail.</p>
     <ul class="grid gap-4">
@@ -70,29 +70,31 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
         <li>
           <h3 class="font-semibold text-xl">{pr.title}</h3>
           <p>{pr.text}</p>
+          {pr.link && (
+            <p class="mt-1 text-sm">See it in practice → <a href={pr.link.href}>{pr.link.text}</a></p>
+          )}
         </li>
       ))}
     </ul>
-    <p class="mt-4">See it in practice → <a href="#ai-canvas">AI Canvas case study</a></p>
   </section>
 
   <!-- Engineering work: full case studies -->
   <section id="work" tabindex="-1" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">Case studies</p>
+    <p class="section-eyebrow section-eyebrow--major">Case studies</p>
     <h2 class="text-4xl w-full font-bold mb-4">Engineering work</h2>
     <p class="mb-5">Three systems where I owned a hard piece of the problem — agent execution, platform coordination, and cloud networking — and what each one now does.</p>
     <p class="text-sm mb-6">Diagram key:
       <span class="legend-dot" style="background: var(--site-accent)"></span> main flow ·
       <span class="legend-dot" style="background: var(--site-blue)"></span> stored state ·
       <span class="legend-dot" style="background: var(--site-amber)"></span> coordination ·
-      <span class="legend-dot" style="background: #6b7280"></span> outside the system.
+      <span class="legend-dot legend-dot--ext"></span> outside the system.
     </p>
 
     {workCaseStudies.map((w, i) => {
       const job = experience.find((e) => e.id === w.id);
       return (
         <article id={w.id} class="case-card mb-10 rounded-lg border border-base-300 p-5 sm:p-6 scroll-mt-20">
-          <h3 class="text-2xl font-bold">{w.title} — {w.subtitle}</h3>
+          <h3 class="text-xl font-bold">{w.title} — {w.subtitle}</h3>
           <p class="tldr">{w.tldr}</p>
           <p class="text-sm font-medium mb-2">{w.company} · {w.period}{i === 0 && (<span class="font-bold" style="color: var(--site-accent);"> · ● Featured work</span>)}</p>
           {job?.productLink && (
@@ -156,7 +158,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
                     <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box flow-box--state">Dgraph</div>
                     <span class="flow-arrow" aria-hidden="true"></span>
-                    <div class="flow-box flow-box--ext">Network model</div>
+                    <div class="flow-box flow-box--state">Network model</div>
                   </div>
                 </div>
               </div>
@@ -166,6 +168,13 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
 
           <h4 class="font-semibold text-lg mt-4">Scope</h4>
           <p>{w.teamContext}</p>
+
+          {w.disruptionCheck && (
+            <>
+              <h4 class="font-semibold text-lg mt-4">Disruption check</h4>
+              <p>{w.disruptionCheck}</p>
+            </>
+          )}
 
           <h4 class="font-semibold text-lg mt-4">What it does now</h4>
           <p>{w.outcome}</p>
@@ -183,19 +192,19 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
 
   <!-- Independent projects: full stories -->
   <section id="projects" tabindex="-1" class="mb-12 scroll-mt-20">
-    <p class="section-eyebrow">Side projects</p>
+    <p class="section-eyebrow section-eyebrow--major">Side projects</p>
     <h2 class="text-4xl w-full font-bold mb-4">Independent projects</h2>
     <p class="mb-5">Two systems I designed and built end to end, chosen because each one forced a different hard problem: per-user state in a chat interface, and ranking without an LLM.</p>
     <p class="text-sm mb-6">Diagram key:
       <span class="legend-dot" style="background: var(--site-accent)"></span> main flow ·
       <span class="legend-dot" style="background: var(--site-blue)"></span> stored state ·
       <span class="legend-dot" style="background: var(--site-amber)"></span> coordination ·
-      <span class="legend-dot" style="background: #6b7280"></span> outside the system.
+      <span class="legend-dot legend-dot--ext"></span> outside the system.
     </p>
 
     {projects.map((p) => (
       <article class="case-card mb-10 rounded-lg border border-base-300 p-5 sm:p-6 scroll-mt-20" id={p.id}>
-        <h3 class="text-2xl font-bold">{p.title}</h3>
+        <h3 class="text-xl font-bold">{p.title}</h3>
         <p class="tldr">{p.tldr}</p>
         <p class="text-sm font-medium mb-2">{p.status}</p>
         <ul class="flex flex-wrap gap-2 mb-4">
@@ -352,12 +361,18 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
     })}
   </section>
 
+  <!-- CTA after Skills: a reader finishing the toolkit gets a contact path here -->
+  <div class="flex flex-wrap gap-3 mb-12">
+    <a class="btn btn-sm btn-accent-custom" href={mailHref}>Get in touch</a>
+    <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-sm btn-outline">Résumé (PDF) — download</a>
+  </div>
+
   <!-- Contact -->
   <section id="contact" tabindex="-1" class="mt-10 scroll-mt-20">
-    <p class="section-eyebrow">Contact</p>
+    <p class="section-eyebrow section-eyebrow--minor">Contact</p>
     <h2 class="text-2xl w-full font-semibold mb-4">Get in touch</h2>
     <p class="mb-4">If you&rsquo;re hiring for agent infrastructure or Forward Deployed Engineer roles in the Bay Area, I&rsquo;d welcome a conversation.</p>
-    <p class="mb-4">I&rsquo;m open to conversations now — email is the best way to reach me.</p>
+    <p class="mb-4">Email is the best way to reach me.</p>
     <p class="mb-4">Email: <a href={`mailto:${links.email}`}>{links.email}</a></p>
     <div class="flex flex-wrap gap-3">
       <a class="btn btn-accent-custom" href={mailHref}>Email me</a>
