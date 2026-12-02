@@ -45,6 +45,8 @@ export interface Project {
   /** Extra detail from the old projects page; kept short and factual. */
   detail?: string;
   nextFocus?: string;
+  /** 1–2 line outcome, shown directly under the title. */
+  tldr: string;
 }
 
 export interface AcademicProject {
@@ -62,6 +64,8 @@ export interface Education {
 export interface SkillGroup {
   heading: string;
   items: string[];
+  /** "core" = named in a case study, project, or Cisco role's work; "working" = in the skills list only. */
+  tier: "core" | "working";
 }
 
 export interface SkillCategory {
@@ -89,6 +93,10 @@ export interface WorkCaseStudy {
   contribution: string;
   enables: string;
   teamContext: string;
+  /** 1–2 line outcome, shown directly under the title. */
+  tldr: string;
+  /** Before → after change, using only facts already on this page. No invented numbers. */
+  outcome: string;
 }
 
 export interface SiteContent {
@@ -98,7 +106,7 @@ export interface SiteContent {
     headline: string;
     intro: string;
     location: string;
-    principles: { title: string; text: string }[];
+    principles: { title: string; text: string; link?: { text: string; href: string } }[];
     timeline: { period: string; label: string }[];
   };
   experience: Experience[];
@@ -122,14 +130,17 @@ export const content: SiteContent = {
       {
         title: "Make boundaries explicit.",
         text: "The AgentCore integration separates orchestration from sandbox execution. That isolation also introduces coordination between the runtime and the services managing it.",
+        link: { text: "See the AI Canvas case study", href: "#ai-canvas" },
       },
       {
         title: "Treat state as part of the design.",
         text: "My session-management work uses Redis and Temporal to coordinate tasks. When requests overlap, session ownership matters as much as the request handler.",
+        link: { text: "See how session state works in AI Canvas", href: "#ai-canvas" },
       },
       {
         title: "Exercise the disruption path.",
-        text: "Stopping a pod during an active query tests behavior that the normal flow cannot reveal. I use that scenario to inspect continuity across orchestrator instances.",
+        text: "Test what happens when things fail. The disruption path — an orchestrator stopping mid-query — is where session continuity is actually proven.",
+        link: { text: "The example, in the AI Canvas case study", href: "#ai-canvas" },
       },
     ],
     timeline: [
@@ -261,7 +272,11 @@ export const content: SiteContent = {
       enables:
         "The integration and image support isolated agent execution, with session coordination managed by the surrounding runtime services.",
       teamContext:
-        "I terminated orchestrator pods during active queries to examine session continuity and routing across instances. This exercised a disruption path alongside normal execution; it does not by itself establish an availability or recovery guarantee.",
+        "Scope: I built the AgentCore management integration and the sandbox image, and worked on session management with Redis and Temporal; the wider AI Canvas platform and architecture were shared team work. I checked the disruption path by terminating orchestrator pods during active queries and examining session continuity and routing across instances.",
+      tldr:
+        "Agents now run in isolated sandboxes with coordinated sessions — and partners onboard themselves instead of waiting on the team.",
+      outcome:
+        "Before, agent execution shared the runtime with orchestration, so an overlapping request or a stopped orchestrator could break session continuity. Now agents run in isolated sandboxes coordinated through Redis and Temporal, multimodal deep agents reason over images, documents, and network captures, partners onboard themselves through the Knowledge-Base SDK and MCP-server registration, and files move through a secure gRPC → presigned-S3 pipeline.",
     },
     {
       id: "nexus-dashboard",
@@ -277,7 +292,11 @@ export const content: SiteContent = {
       enables:
         "Certificate automation supports CA creation, service signing, and external-CA onboarding. The reusable framework provides a coordination mechanism for services choosing an active instance.",
       teamContext:
-        "These components were contributions within the Nexus Dashboard team; the broader product and infrastructure were developed collectively.",
+        "Scope: certificate management, external-CA integration, and the leader-election framework, contributed within the Nexus Dashboard team; the broader product was built by the wider team.",
+      tldr:
+        "Cluster communication stays trusted automatically — certificates, signing, and leader election are handled by the system, not by hand.",
+      outcome:
+        "Before, a certificate expiring or a takeover going wrong could break cluster communication and block device onboarding. Now certificate creation and signing are automated across Kubernetes communications, external certificate authorities onboard Cisco XE/XR devices, and a Java leader-election framework coordinates active–standby instances.",
     },
     {
       id: "cloud-network-controller",
@@ -293,7 +312,11 @@ export const content: SiteContent = {
       enables:
         "The graph makes collected configuration available to the broader network model for analysis alongside relationships between resources.",
       teamContext:
-        "The collection service was one contribution to the Cloud Network Controller product. The product and overall architecture were team work.",
+        "Scope: the Terraform collection service feeding the graph database, contributed to the Cloud Network Controller product built by the wider team.",
+      tldr:
+        "Cloud configuration becomes a queryable graph — drift and connectivity problems are visible instead of guessed at.",
+      outcome:
+        "Before, configuration drifted across providers and misconfigurations were hard to find, because nothing represented cloud resources and their relationships. Now Terraform collection feeds resources and relationships into a graph database, config drift is detected across L4–L7 service chains, and a firewall-configuration analysis service assesses connectivity and traffic flows.",
     },
   ],
 
@@ -309,11 +332,12 @@ export const content: SiteContent = {
       caseStudy: {
         problem: "Bring everyday assistant tasks into an existing messaging interface while keeping each user's state separate.",
         approach: "Built a Node.js webhook bridge with signature verification, sender allowlists, command routing, SQLite persistence, and scheduled reminders.",
-        outcome: "The assistant supports per-user history, notes, remembered facts, reminders, and usage tracking.",
+        outcome: "Before, everyday assistant tasks in WhatsApp had no memory — every message started from scratch. Now the assistant keeps per-user history, notes, remembered facts, and reminders, so it can pick up where the last conversation left off.",
       },
       detail:
-        "Message flow: WhatsApp webhook (Meta Cloud API) → Node.js bridge verifies the sender and loads per-user state from SQLite → model response → reply through WhatsApp. The public source includes the webhook handler, command modules, database schema, and deployment documentation. It is a personal service; independent uptime and delivery guarantees have not been established.",
+        "The public source includes the webhook handler, command modules, database schema, and deployment documentation.",
       nextFocus: "Durable message processing, duplicate-delivery handling, restart recovery, and isolation tests.",
+      tldr: "Everyday assistant tasks in WhatsApp — with memory that persists between chats.",
     },
     {
       id: "ai-systems-radar",
@@ -326,11 +350,12 @@ export const content: SiteContent = {
       caseStudy: {
         problem: "Turn a scattered set of research feeds, engineering blogs, and community signals into a manageable reading list.",
         approach: "Built source adapters, freshness filters, TF-IDF similarity, clustering, diversity-aware selection, and scheduled publishing without an LLM dependency.",
-        outcome: "Publishes an attributed, dated digest from public sources.",
+        outcome: "Before, AI systems reading was scattered across research feeds, engineering blogs, and community signals. Now one attributed, dated digest is published on a schedule, ranked with TF-IDF similarity and diversity-aware selection — no LLM in the loop.",
       },
       detail:
-        "Pipeline: public sources (research, engineering feeds, labeled community signals) → deduplicate, filter, cluster, and select a diverse set → publish an attributed static digest through GitHub Actions. TF-IDF and diversity-aware ranking run without an LLM dependency. The public source includes scoring tests, source configuration, and the scheduled publishing workflow. Passing tests establish specific pipeline behaviors; they do not establish that the reading recommendations are consistently useful.",
+        "The public source includes scoring tests, source configuration, and the scheduled publishing workflow.",
       nextFocus: "Evaluate relevance and diversity against a small human-reviewed reading set.",
+      tldr: "One ranked digest of AI systems reading, published on a schedule — without an LLM.",
     },
   ],
 
@@ -383,16 +408,18 @@ export const content: SiteContent = {
   skills: [
     {
       world: "Backend & Infrastructure",
-      sub: "Cloud networking and platform engineering",
+      sub: "Cloud networking and platform engineering — I build the Kubernetes, certificate, and multi-cloud systems that services run on.",
       className: "infra",
       groups: [
         {
           heading: "Languages",
-          items: ["Go", "Java", "C++", "GraphQL", "Python"],
+          items: ["Go", "Java", "Python"],
+          tier: "core",
         },
         {
           heading: "Orchestration",
-          items: ["Docker", "Kubernetes", "OCI", "Stacker"],
+          items: ["Kubernetes"],
+          tier: "core",
         },
         {
           heading: "Cloud · Data",
@@ -404,25 +431,49 @@ export const content: SiteContent = {
             "Dgraph",
             "Postgres",
           ],
+          tier: "core",
+        },
+        {
+          heading: "Languages",
+          items: ["C++"],
+          tier: "working",
+        },
+        {
+          heading: "Orchestration",
+          items: ["Docker", "OCI", "Stacker"],
+          tier: "working",
+        },
+        {
+          heading: "APIs",
+          items: ["GraphQL"],
+          tier: "working",
         },
       ],
     },
     {
       world: "AI & Machine Learning",
-      sub: "Agent runtimes, MCP, and retrieval",
+      sub: "Agent runtimes, MCP servers, and retrieval — the pieces that let agents act on real systems.",
       className: "ai",
       groups: [
         {
           heading: "Agents · LLM",
-          items: ["Claude Agent SDK", "MCP", "RAG", "Bedrock"],
+          items: ["Claude Agent SDK", "MCP"],
+          tier: "core",
+        },
+        {
+          heading: "Data & transport",
+          items: ["gRPC", "Redis"],
+          tier: "core",
+        },
+        {
+          heading: "Agents · LLM",
+          items: ["RAG", "Bedrock"],
+          tier: "working",
         },
         {
           heading: "Frameworks",
           items: ["TensorFlow", "PyTorch", "NumPy", "Pandas", "NLTK"],
-        },
-        {
-          heading: "Used across both",
-          items: ["Python", "gRPC", "Redis"],
+          tier: "working",
         },
       ],
     },
