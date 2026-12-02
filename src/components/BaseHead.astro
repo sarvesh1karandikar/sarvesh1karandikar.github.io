@@ -43,3 +43,18 @@ const { title, description, image = '/social-preview.png', ogType = 'website' } 
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<!-- Structured data: Person schema (finding 17) -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sarvesh Karandikar",
+  jobTitle: "Senior Software Engineer",
+  worksFor: { "@type": "Organization", name: "Cisco Systems" },
+  url: "https://sarveshk.dev/",
+  email: "sarvesh1karandikar@gmail.com",
+  sameAs: [
+    "https://github.com/sarvesh1karandikar",
+    "https://www.linkedin.com/in/sarveshkarandikar/",
+  ],
+})} />

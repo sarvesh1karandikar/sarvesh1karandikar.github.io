@@ -2,12 +2,13 @@
 import { content } from "../data/content";
 const { sideBarActiveItemID } = Astro.props;
 const activeClass = "nav-active";
-const sections = ["home", "how-i-work", "work", "projects", "experience", "skills", "contact"];
+const sections = ["home", "career-arc", "how-i-work", "work", "projects", "experience", "skills", "contact"];
 ---
 
 <nav aria-label="Primary">
   <ul class="menu grow shrink menu-md overflow-y-auto">
     <li><a class="py-3 text-base" data-section="home" href="/#home">Home</a></li>
+    <li><a class="py-3 text-base" data-section="career-arc" href="/#career-arc">Career Arc</a></li>
     <li><a class="py-3 text-base" data-section="how-i-work" href="/#how-i-work">How I Work</a></li>
     <li><a class="py-3 text-base" data-section="work" href="/#work">Engineering Work</a></li>
     <li><a class="py-3 text-base" data-section="projects" href="/#projects">Projects</a></li>
@@ -37,7 +38,7 @@ const sections = ["home", "how-i-work", "work", "projects", "experience", "skill
       const isActive = link.getAttribute("data-section") === id;
       link.classList.toggle(activeClass, isActive);
       if (isActive) {
-        link.setAttribute("aria-current", "true");
+        link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
       }
