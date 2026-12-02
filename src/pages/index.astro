@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { content } from "../data/content";
 
 const { profile, links, workCaseStudies, projects, experience, education, academic, skills } = content;
-const mailSubject = "Agent infrastructure / FDE roles in the Bay Area";
+const mailSubject = "Hello from sarveshk.dev";
 const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject)}`;
 ---
 
@@ -24,7 +24,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
     </h1>
     <div class="py-2">
       <p class="text-lg">{profile.intro}</p>
-      <p class="text-lg mt-2 font-semibold">Senior Software Engineer at Cisco, looking for agent infrastructure and Forward Deployed Engineer roles in the Bay Area — open to conversations.</p>
+      <p class="text-lg mt-2 font-semibold">Senior Software Engineer at Cisco, building infrastructure for AI agents.</p>
       <p class="text-sm mt-2">Based in San Jose, CA · ~6 years in infra &amp; platform</p>
     </div>
     <div class="mt-8 flex flex-wrap gap-3">
@@ -371,7 +371,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <section id="contact" tabindex="-1" class="mt-10 scroll-mt-20">
     <p class="section-eyebrow section-eyebrow--minor">Contact</p>
     <h2 class="text-2xl w-full font-semibold mb-4">Get in touch</h2>
-    <p class="mb-4">If you&rsquo;re hiring for agent infrastructure or Forward Deployed Engineer roles in the Bay Area, I&rsquo;d welcome a conversation.</p>
+    <p class="mb-4">I build infrastructure for AI agents at Cisco. If you&rsquo;d like to talk about agent runtimes, platform engineering, or my projects, I&rsquo;d welcome a conversation.</p>
     <p class="mb-4">Email is the best way to reach me.</p>
     <p class="mb-4">Email: <a href={`mailto:${links.email}`}>{links.email}</a></p>
     <div class="flex flex-wrap gap-3">
