@@ -30,6 +30,9 @@ export interface CaseStudy {
 export interface Project {
   id: string;
   githubUrl: string;
+  /** Public live output, when one exists (verified 200). */
+  liveUrl?: string;
+  liveLabel?: string;
   title: string;
   description: string;
   status?: string;
@@ -86,8 +89,6 @@ export interface WorkCaseStudy {
   contribution: string;
   /** One boundary sentence: what was out of scope / who owned the rest. */
   teamContext: string;
-  /** Field-facing proof point, grounded in the contribution bullets. */
-  fieldNote?: string;
   /** 1–2 line outcome, shown directly under the title. */
   tldr: string;
   /** Before → after change, using only facts already on this page. No invented numbers. */
@@ -128,7 +129,7 @@ export const content: SiteContent = {
       },
       {
         title: "Treat state as part of the design.",
-        text: "My session-management work uses Redis and Temporal to coordinate tasks. I make session ownership explicit in the design, so overlapping requests route to the right session instead of the last writer.",
+        text: "I make session ownership explicit in the design, so overlapping requests route to the right session instead of the last writer.",
       },
       {
         title: "Exercise the disruption path.",
@@ -226,7 +227,7 @@ export const content: SiteContent = {
     {
       id: "ai-canvas",
       title: "AI Canvas",
-      subtitle: "Running agents in isolated sandboxes.",
+      subtitle: "Agent execution, separated from orchestration.",
       period: "Oct 2025 — present",
       company: "Cisco",
       tags: ["Claude Agent SDK", "MCP", "Python", "gRPC", "Redis", "Temporal", "Containers"],
@@ -235,13 +236,11 @@ export const content: SiteContent = {
       contribution:
         "I built the AgentCore management integration and the sandbox image, and worked on the orchestrator's session management and distributed task coordination using Redis and Temporal. The wider AI Canvas platform and architecture were shared team work.",
       teamContext:
-        "The wider AI Canvas platform and architecture were shared team work. I checked the disruption path by terminating orchestrator pods during active queries and examining session continuity and routing across instances.",
-      fieldNote:
-        "The field-facing part: I own the Knowledge-Base SDK and skill/MCP-server registration that let partners onboard themselves, instead of waiting on the team.",
+        "I checked the disruption path by terminating orchestrator pods during active queries and examining session continuity and routing across instances.",
       tldr:
         "Agents now run in isolated sandboxes with coordinated sessions — and partners onboard themselves instead of waiting on the team.",
       outcome:
-        "Before, agent execution shared the runtime with orchestration, so an overlapping request or a stopped orchestrator could break session continuity. Now agents run in isolated sandboxes coordinated through Redis and Temporal, multimodal deep agents reason over images, documents, and network captures, partners onboard themselves through the Knowledge-Base SDK and MCP-server registration, and files move through a secure gRPC → presigned-S3 pipeline.",
+        "Agents run in isolated sandboxes coordinated through Redis and Temporal, files move through a secure gRPC → presigned-S3 pipeline, and partners onboard themselves through self-serve registration instead of waiting on the team.",
     },
     {
       id: "nexus-dashboard",
@@ -259,7 +258,7 @@ export const content: SiteContent = {
       tldr:
         "Cluster communication stays trusted automatically — certificates, signing, and leader election are handled by the system, not by hand.",
       outcome:
-        "Before, a certificate expiring or a takeover going wrong could break cluster communication and block device onboarding. Now certificate creation and signing are automated across Kubernetes communications, external certificate authorities onboard Cisco XE/XR devices, and a Java leader-election framework coordinates active–standby instances.",
+        "Certificate creation and signing are automated across Kubernetes communications, external certificate authorities onboard Cisco XE/XR devices, and a Java leader-election framework coordinates active–standby instances.",
     },
     {
       id: "cloud-network-controller",
@@ -277,7 +276,7 @@ export const content: SiteContent = {
       tldr:
         "Cloud configuration becomes a queryable graph — drift and connectivity problems are visible instead of guessed at.",
       outcome:
-        "Before, configuration drifted across providers and misconfigurations were hard to find, because nothing represented cloud resources and their relationships. Now Terraform collection feeds resources and relationships into a graph database, config drift is detected across L4–L7 service chains, and a firewall-configuration analysis service assesses connectivity and traffic flows.",
+        "Terraform collection feeds resources and relationships into a graph database, config drift is detected across L4–L7 service chains, and a firewall-configuration analysis service assesses connectivity and traffic flows.",
     },
   ],
 
@@ -292,7 +291,7 @@ export const content: SiteContent = {
       caseStudy: {
         problem: "Bring everyday assistant tasks into an existing messaging interface while keeping each user's state separate.",
         approach: "Built a Node.js webhook bridge with signature verification, sender allowlists, command routing, SQLite persistence, and scheduled reminders.",
-        outcome: "Before, everyday assistant tasks in WhatsApp had no memory — every message started from scratch. Now the assistant keeps per-user history, notes, remembered facts, and reminders, so it can pick up where the last conversation left off.",
+        outcome: "The assistant keeps per-user history, notes, remembered facts, and reminders, so it can pick up where the last conversation left off.",
       },
       detail:
         "The public source includes the webhook handler, command modules, database schema, and deployment documentation.",
@@ -302,6 +301,8 @@ export const content: SiteContent = {
     {
       id: "ai-systems-radar",
       githubUrl: "https://github.com/sarvesh1karandikar/ai-radar",
+      liveUrl: "https://ai-radar.sarveshk.dev",
+      liveLabel: "Read the live digest",
       title: "AI Systems Radar",
       description: "An automated reading digest that collects, deduplicates, groups, and ranks AI systems news and research.",
       status: "Running on a schedule",
@@ -309,7 +310,7 @@ export const content: SiteContent = {
       caseStudy: {
         problem: "Turn a scattered set of research feeds, engineering blogs, and community signals into a manageable reading list.",
         approach: "Built source adapters, freshness filters, TF-IDF similarity, clustering, diversity-aware selection, and scheduled publishing without an LLM dependency.",
-        outcome: "Before, AI systems reading was scattered across research feeds, engineering blogs, and community signals. Now one attributed, dated digest is published on a schedule, ranked with TF-IDF similarity and diversity-aware selection — no LLM in the loop.",
+        outcome: "One attributed, dated digest is published on a schedule, ranked with TF-IDF similarity and diversity-aware selection — no LLM in the loop.",
       },
       detail:
         "The public source includes scoring tests, source configuration, and the scheduled publishing workflow.",
@@ -371,12 +372,12 @@ export const content: SiteContent = {
       groups: [
         {
           heading: "Languages",
-          items: ["Go", "Java", "Python"],
+          items: ["Java", "Python"],
           tier: "core",
         },
         {
           heading: "Orchestration",
-          items: ["Kubernetes", "Temporal", "Containers"],
+          items: ["Kubernetes", "Temporal", "Containers", "Docker"],
           tier: "core",
         },
         {
@@ -393,12 +394,12 @@ export const content: SiteContent = {
         },
         {
           heading: "Languages",
-          items: ["C++", "GraphQL"],
+          items: ["C++", "Go", "GraphQL"],
           tier: "working",
         },
         {
           heading: "Orchestration",
-          items: ["Docker", "OCI", "Stacker"],
+          items: ["OCI", "Stacker"],
           tier: "working",
         },
       ],
