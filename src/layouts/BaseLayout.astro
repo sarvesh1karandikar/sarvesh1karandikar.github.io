@@ -23,6 +23,11 @@ const {
   <head>
     <BaseHead title={title} description={description} image={image} , ogType={ogType} robots={robots} canonical={canonical} />
     <script is:inline>
+      // Mark JS as available (run 5, finding 15): the JS hamburger
+      // is hidden by default in CSS and only shown when this class
+      // exists. This runs in <head> ahead of the deferred module
+      // chunk, so the menu button does not depend on that chunk.
+      document.documentElement.classList.add("js");
       // Theme: a saved choice wins, otherwise respect the
       // visitor's colour-scheme preference (finding 23).
       // Runs before render to avoid a flash.
