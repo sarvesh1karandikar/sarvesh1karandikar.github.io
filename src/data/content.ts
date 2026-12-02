@@ -10,20 +10,14 @@
 // No new career facts were invented.
 // ============================================================
 
-export interface Evidence {
-  key: string;
-  text: string;
-}
-
 export interface Experience {
   id: string;
-  className: "ai" | "infra" | "web";
   role: string;
   period: string;
   company: string;
   productLink?: { text: string; href: string };
-  evidence: Evidence[];
   bullets: string[];
+  /** Canonical stack for the role — identical to the case-study tags. */
   chips: string[];
 }
 
@@ -35,7 +29,6 @@ export interface CaseStudy {
 
 export interface Project {
   id: string;
-  icon: string;
   githubUrl: string;
   title: string;
   description: string;
@@ -71,7 +64,6 @@ export interface SkillGroup {
 export interface SkillCategory {
   world: string;
   sub: string;
-  className: "infra" | "ai";
   groups: SkillGroup[];
 }
 
@@ -88,11 +80,14 @@ export interface WorkCaseStudy {
   subtitle: string;
   period: string;
   company: string;
+  /** Canonical stack for the role — identical to the Experience chips. */
   tags: string[];
   problem: string;
   contribution: string;
-  enables: string;
+  /** One boundary sentence: what was out of scope / who owned the rest. */
   teamContext: string;
+  /** Field-facing proof point, grounded in the contribution bullets. */
+  fieldNote?: string;
   /** 1–2 line outcome, shown directly under the title. */
   tldr: string;
   /** Before → after change, using only facts already on this page. No invented numbers. */
@@ -107,7 +102,7 @@ export interface SiteContent {
     intro: string;
     location: string;
     principles: { title: string; text: string; link?: { text: string; href: string } }[];
-    timeline: { period: string; label: string }[];
+    timeline: { period: string; label: string; role: string }[];
   };
   experience: Experience[];
   workCaseStudies: WorkCaseStudy[];
@@ -124,29 +119,26 @@ export const content: SiteContent = {
     role: "Senior Software Engineer, Cisco",
     headline: "I build infrastructure for AI agents.",
     intro:
-      "At Cisco, I build tools and services for AI agents, drawing on experience in cloud networking and platform engineering.",
+      "At Cisco, I build the sandboxes, session state, and partner onboarding that let agents act on real systems.",
     location: "San Jose, CA",
     principles: [
       {
         title: "Make boundaries explicit.",
-        text: "The AgentCore integration separates orchestration from sandbox execution. That isolation also introduces coordination between the runtime and the services managing it.",
-        link: { text: "See the AI Canvas case study", href: "#ai-canvas" },
+        text: "The AgentCore integration separates orchestration from sandbox execution. I build the coordination between the runtime and the services managing it, so isolation doesn't become fragmentation.",
       },
       {
         title: "Treat state as part of the design.",
-        text: "My session-management work uses Redis and Temporal to coordinate tasks. When requests overlap, session ownership matters as much as the request handler.",
-        link: { text: "See how session state works in AI Canvas", href: "#ai-canvas" },
+        text: "My session-management work uses Redis and Temporal to coordinate tasks. I make session ownership explicit in the design, so overlapping requests route to the right session instead of the last writer.",
       },
       {
         title: "Exercise the disruption path.",
-        text: "Test what happens when things fail. The disruption path — an orchestrator stopping mid-query — is where session continuity is actually proven.",
-        link: { text: "The example, in the AI Canvas case study", href: "#ai-canvas" },
+        text: "Design for the disruption path, not just the happy path. Session continuity is proven when something stops, not when everything works.",
       },
     ],
     timeline: [
-      { period: "2020—23", label: "Cloud networking" },
-      { period: "2023—25", label: "Platform engineering" },
-      { period: "2025—now", label: "AI agent infrastructure" },
+      { period: "2020—23", label: "Cloud networking", role: "Software Engineer, Cisco" },
+      { period: "2023—25", label: "Platform engineering", role: "Software Engineer, Cisco" },
+      { period: "2025—now", label: "AI agent infrastructure", role: "Senior Software Engineer, Cisco" },
     ],
   },
 
@@ -160,7 +152,6 @@ export const content: SiteContent = {
   experience: [
     {
       id: "ai-canvas",
-      className: "ai",
       role: "Senior Software Engineer — AI Canvas",
       period: "Oct 2025 — present",
       company: "Cisco Systems",
@@ -168,21 +159,15 @@ export const content: SiteContent = {
         text: "AI Canvas",
         href: "https://blogs.cisco.com/ai/ai-canvas-controlled-availability",
       },
-      evidence: [
-        { key: "SHIPPED", text: "Multimodal deep agents — vision, docs, network captures" },
-        { key: "PLATFORM", text: "Self-serve partner SDK + MCP server registration" },
-        { key: "PIPELINE", text: "gRPC → S3 streaming file pipeline, SSRF-guarded" },
-      ],
       bullets: [
         "Built multimodal Canvas Deep Agent — reasons over images, documents, and network captures across fast and plan-execute modes.",
         "Designed a secure file pipeline: gRPC → presigned S3 streaming (SSRF-guarded), Redis manifest store, MCP file-reader tooling.",
         "Own the Knowledge-Base SDK and skill/MCP-server registration powering self-serve partner onboarding.",
       ],
-      chips: ["Claude Agent SDK", "MCP", "Python", "gRPC", "Redis", "AWS"],
+      chips: ["Claude Agent SDK", "MCP", "Python", "gRPC", "Redis", "Temporal", "Containers"],
     },
     {
       id: "nexus-dashboard",
-      className: "infra",
       role: "Software Engineer — Nexus Dashboard",
       period: "Nov 2023 — Sep 2025",
       company: "Cisco Systems",
@@ -190,11 +175,6 @@ export const content: SiteContent = {
         text: "Nexus Dashboard",
         href: "https://www.cisco.com/c/en/us/products/data-center-analytics/nexus-dashboard/index.html",
       },
-      evidence: [
-        { key: "BUILT", text: "K8s PKI certificate management system" },
-        { key: "SHIPPED", text: "Java leader-election framework (SPI-based)" },
-        { key: "INTEGRATED", text: "External CA onboarding for XE/XR devices" },
-      ],
       bullets: [
         "Designed a Certificate Management System for automated CA creation and secure signing across Kubernetes communications.",
         "Enhanced external-CA integration to onboard Cisco XE/XR devices; built an agent-based Postgres/TSDB management interface.",
@@ -204,7 +184,6 @@ export const content: SiteContent = {
     },
     {
       id: "cloud-network-controller",
-      className: "infra",
       role: "Software Engineer — Cloud Network Controller",
       period: "Jul 2020 — Oct 2023",
       company: "Cisco Systems",
@@ -212,11 +191,6 @@ export const content: SiteContent = {
         text: "Cloud Network Controller",
         href: "https://www.cisco.com/c/en/us/solutions/data-center-virtualization/application-centric-infrastructure/cloud-network-controller.html",
       },
-      evidence: [
-        { key: "MULTI-CLOUD", text: "GCP integration + AWS + Azure ACI" },
-        { key: "SECURITY", text: "L4–L7 config-drift detection engine" },
-        { key: "IaC", text: "Terraform resource collection → graph DB" },
-      ],
       bullets: [
         "Integrated GCP into the ACI model-based cloud-networking solution for multi-cloud compatibility and scale.",
         "Built config-drift security detection across L4–L7 service chains and a Terraform collection service feeding a unified graph database.",
@@ -226,14 +200,9 @@ export const content: SiteContent = {
     },
     {
       id: "wordpress",
-      className: "web",
       role: "WordPress Developer",
       period: "2019 — 2020",
       company: "USC Supply Chain",
-      evidence: [
-        { key: "BUILT", text: "Custom themes, plugins, and client sites" },
-        { key: "STACK", text: "PHP · JavaScript · MySQL · REST APIs" },
-      ],
       bullets: [
         "Developed and maintained WordPress sites with custom themes and plugins for university supply-chain projects.",
         "Built REST API integrations connecting WordPress to backend inventory and logistics systems.",
@@ -243,13 +212,9 @@ export const content: SiteContent = {
     },
     {
       id: "circlelink",
-      className: "infra",
       role: "ML Engineer Intern",
       period: "2019 — 2020",
       company: "Circle Link (fintech)",
-      evidence: [
-        { key: "ML", text: "NER + OCR/MICR fine-tuning for loan documents" },
-      ],
       bullets: [
         "Built NER models classifying entities in loan documents with Elasticsearch indexing; fine-tuned OCR/MICR check recognition.",
       ],
@@ -264,15 +229,15 @@ export const content: SiteContent = {
       subtitle: "Running agents in isolated sandboxes.",
       period: "Oct 2025 — present",
       company: "Cisco",
-      tags: ["AgentCore", "Redis", "Temporal", "Containers"],
+      tags: ["Claude Agent SDK", "MCP", "Python", "gRPC", "Redis", "Temporal", "Containers"],
       problem:
         "Sandbox execution separates the agent runtime from orchestration and session state. Those boundaries need coordination when requests overlap or an orchestrator stops.",
       contribution:
         "I built the AgentCore management integration and the sandbox image, and worked on the orchestrator's session management and distributed task coordination using Redis and Temporal. The wider AI Canvas platform and architecture were shared team work.",
-      enables:
-        "The integration and image support isolated agent execution, with session coordination managed by the surrounding runtime services.",
       teamContext:
-        "Scope: I built the AgentCore management integration and the sandbox image, and worked on session management with Redis and Temporal; the wider AI Canvas platform and architecture were shared team work. I checked the disruption path by terminating orchestrator pods during active queries and examining session continuity and routing across instances.",
+        "The wider AI Canvas platform and architecture were shared team work. I checked the disruption path by terminating orchestrator pods during active queries and examining session continuity and routing across instances.",
+      fieldNote:
+        "The field-facing part: I own the Knowledge-Base SDK and skill/MCP-server registration that let partners onboard themselves, instead of waiting on the team.",
       tldr:
         "Agents now run in isolated sandboxes with coordinated sessions — and partners onboard themselves instead of waiting on the team.",
       outcome:
@@ -284,15 +249,13 @@ export const content: SiteContent = {
       subtitle: "Secure service coordination.",
       period: "Nov 2023 — Sep 2025",
       company: "Cisco",
-      tags: ["Kubernetes", "Java", "PKI", "Postgres"],
+      tags: ["Java", "Go", "Kubernetes", "Postgres", "PKI"],
       problem:
         "Without trusted communications between services and a shared way to coordinate active and standby instances, a certificate expiring or a takeover going wrong can break cluster communication and block device onboarding.",
       contribution:
         "I worked on Kubernetes certificate management and external certificate authority integration for XE/XR device onboarding. I also implemented an SPI-based Java leader-election framework for active–standby configurations.",
-      enables:
-        "Certificate automation supports CA creation, service signing, and external-CA onboarding. The reusable framework provides a coordination mechanism for services choosing an active instance.",
       teamContext:
-        "Scope: certificate management, external-CA integration, and the leader-election framework, contributed within the Nexus Dashboard team; the broader product was built by the wider team.",
+        "The broader Nexus Dashboard product was built by the wider team.",
       tldr:
         "Cluster communication stays trusted automatically — certificates, signing, and leader election are handled by the system, not by hand.",
       outcome:
@@ -304,15 +267,13 @@ export const content: SiteContent = {
       subtitle: "Mapping cloud network connections.",
       period: "Jul 2020 — Oct 2023",
       company: "Cisco",
-      tags: ["Python", "Terraform", "Dgraph", "Cloud networking"],
+      tags: ["Python", "Terraform", "GCP", "AWS", "Azure", "Dgraph"],
       problem:
         "Cloud configuration drifts and resources multiply across providers. Without a model that represents cloud resources and their relationships, misconfigurations are hard to find and connectivity is hard to reason about.",
       contribution:
         "I built the Terraform collection service as part of the cloud networking work. It fed collected configuration into Dgraph, representing resources and their relationships in the broader network model.",
-      enables:
-        "The graph makes collected configuration available to the broader network model for analysis alongside relationships between resources.",
       teamContext:
-        "Scope: the Terraform collection service feeding the graph database, contributed to the Cloud Network Controller product built by the wider team.",
+        "The wider Cloud Network Controller product was built by the wider team.",
       tldr:
         "Cloud configuration becomes a queryable graph — drift and connectivity problems are visible instead of guessed at.",
       outcome:
@@ -323,7 +284,6 @@ export const content: SiteContent = {
   projects: [
     {
       id: "1dotdev",
-      icon: "◉",
       githubUrl: "https://github.com/sarvesh1karandikar/1DotDev",
       title: "1DotDev",
       description: "A WhatsApp-native assistant with user-specific history, remembered facts, notes, and reminders.",
@@ -341,7 +301,6 @@ export const content: SiteContent = {
     },
     {
       id: "ai-systems-radar",
-      icon: "◎",
       githubUrl: "https://github.com/sarvesh1karandikar/ai-radar",
       title: "AI Systems Radar",
       description: "An automated reading digest that collects, deduplicates, groups, and ranks AI systems news and research.",
@@ -409,7 +368,6 @@ export const content: SiteContent = {
     {
       world: "Backend & Infrastructure",
       sub: "Cloud networking and platform engineering — I build the Kubernetes, certificate, and multi-cloud systems that services run on.",
-      className: "infra",
       groups: [
         {
           heading: "Languages",
@@ -418,7 +376,7 @@ export const content: SiteContent = {
         },
         {
           heading: "Orchestration",
-          items: ["Kubernetes"],
+          items: ["Kubernetes", "Temporal", "Containers"],
           tier: "core",
         },
         {
@@ -435,7 +393,7 @@ export const content: SiteContent = {
         },
         {
           heading: "Languages",
-          items: ["C++"],
+          items: ["C++", "GraphQL"],
           tier: "working",
         },
         {
@@ -443,17 +401,11 @@ export const content: SiteContent = {
           items: ["Docker", "OCI", "Stacker"],
           tier: "working",
         },
-        {
-          heading: "APIs",
-          items: ["GraphQL"],
-          tier: "working",
-        },
       ],
     },
     {
       world: "AI & Machine Learning",
       sub: "Agent runtimes, MCP servers, and retrieval — the pieces that let agents act on real systems.",
-      className: "ai",
       groups: [
         {
           heading: "Agents · LLM",
