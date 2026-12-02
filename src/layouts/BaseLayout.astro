@@ -23,10 +23,15 @@ const {
     <BaseHead title={title} description={description} image={image} , ogType={ogType} />
     {TRANSITION_API && <ViewTransitions />}
     <script is:inline>
-      // Respect the visitor's colour-scheme preference instead of
-      // hard-coding the light theme (finding 23). Runs before render.
+      // Theme: a saved choice wins, otherwise respect the
+      // visitor's colour-scheme preference (finding 23).
+      // Runs before render to avoid a flash.
       try {
-        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        var saved = null;
+        try { saved = window.localStorage.getItem("theme"); } catch (e) {}
+        if (saved === "dark" || saved === "lofi") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
           document.documentElement.setAttribute("data-theme", "dark");
         }
       } catch (e) {}
@@ -39,7 +44,7 @@ const {
       <div class="drawer-content bg-base-100">
         <Header title={SITE_TITLE} />
         <div class="md:flex md:justify-center">
-          <main id="main-content" class="p-6 pt-10 lg:max-w-[900px] max-w-[100vw]">
+          <main id="main-content" tabindex="-1" class="p-6 pt-10 lg:max-w-[900px] max-w-[100vw]">
             <slot />
           </main>
         </div>
@@ -47,5 +52,52 @@ const {
       </div>
       {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
     </div>
+    <a
+      href="#home"
+      id="back-to-top"
+      class="btn btn-circle fixed bottom-4 right-4 z-50 lg:hidden hidden"
+      aria-label="Back to top"
+    >↑</a>
+    <script is:inline>
+      // Theme toggle (finding 20): every [data-theme-toggle]
+      // button flips data-theme and persists the choice.
+      (function () {
+        var buttons = Array.prototype.slice.call(
+          document.querySelectorAll("[data-theme-toggle]")
+        );
+        if (buttons.length === 0) return;
+        var sync = function () {
+          var dark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+          buttons.forEach(function (b) {
+            b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+            b.setAttribute("aria-pressed", String(dark));
+          });
+        };
+        buttons.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var dark =
+              document.documentElement.getAttribute("data-theme") === "dark";
+            var next = dark ? "lofi" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { window.localStorage.setItem("theme", next); } catch (e) {}
+            sync();
+          });
+        });
+        sync();
+      })();
+      // Floating back-to-top (finding 26): appears on small
+      // screens once the reader has scrolled past the hero.
+      (function () {
+        var btn = document.getElementById("back-to-top");
+        if (!btn) return;
+        var onScroll = function () {
+          if (window.scrollY > 600) btn.classList.remove("hidden");
+          else btn.classList.add("hidden");
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
   </body>
 </html>
