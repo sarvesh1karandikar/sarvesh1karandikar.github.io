@@ -5,16 +5,16 @@ const activeClass = "bg-base-300"; // For primary color replace with `active` cl
 ---
 
 <ul class="menu grow shrink menu-md overflow-y-auto">
-    <li><a class="py-3 text-base" id="home" href="/">Home</a></li>
-    <li><a class="py-3 text-base" id="work" href="/work">Engineering Work</a></li>
-    <li><a class="py-3 text-base" id="projects" href="/projects">Projects</a></li>
-    <li><a class="py-3 text-base" id="cv" href="/cv">CV</a></li>
+    <li><a class="py-3 text-base" id="home" href="/#home">Home</a></li>
+    <li><a class="py-3 text-base" id="work" href="/#work">Engineering Work</a></li>
+    <li><a class="py-3 text-base" id="projects" href="/#projects">Projects</a></li>
+    <li><a class="py-3 text-base" id="experience" href="/#experience">Experience</a></li>
+    <li><a class="py-3 text-base" id="contact" href="/#contact">Contact</a></li>
     <li>
         <a
             class="py-3 text-base"
-            href={`mailto:${content.links.email}`}
-            target="_blank"
-            referrerpolicy="no-referrer-when-downgrade">Contact</a
+            href={content.links.resume}
+            target="_blank">Résumé (PDF)</a
         >
     </li>
 </ul>
