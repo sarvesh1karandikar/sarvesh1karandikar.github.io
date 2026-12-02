@@ -1,72 +1,37 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
 import { content } from "../data/content";
 
-const { profile, links, workCaseStudies, projects } = content;
-const featuredWork = workCaseStudies;
+const { profile, links, workCaseStudies, projects, experience, education, academic, skills } = content;
 ---
 
 <BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
+  <!-- Hero -->
+  <section id="home" class="pb-12 mt-5 scroll-mt-10">
     <div class="text-xl py-1">{profile.name} / {profile.role}</div>
     <div class="text-5xl font-bold">{profile.headline}</div>
     <div class="py-2">
       <p class="text-lg">{profile.intro}</p>
     </div>
     <div class="mt-8">
-      <a class="btn" href="/work">Explore engineering work</a>
+      <a class="btn" href="#work">Explore engineering work</a>
       <a href={links.resume} target="_blank" class="btn btn-outline ml-5">Résumé (PDF)</a>
     </div>
-  </div>
+  </section>
 
-  <div class="mb-10">
+  <!-- Short timeline -->
+  <section class="mb-10 scroll-mt-10">
     <div class="text-3xl w-full font-bold mb-2">My experience</div>
     <ul class="grid gap-2">
       {profile.timeline.map((t) => (
         <li><span class="font-bold">{t.period}</span> — {t.label}</li>
       ))}
     </ul>
-  </div>
+  </section>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">Engineering work</div>
-    <p class="mb-5">Building systems for AI and cloud infrastructure — agent execution, platform coordination, and cloud networking.</p>
-  </div>
-
-  {featuredWork.map((w, i) => (
-    <>
-      <HorizontalCard
-        title={`${w.title} — ${w.subtitle}`}
-        desc={w.problem}
-        url={`/work/${w.id}`}
-        target="_self"
-        badge={i === 0 ? "Featured" : undefined}
-      />
-      <div class="divider my-0"></div>
-    </>
-  ))}
-
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Independent projects</div>
-    <p class="mb-5">Two systems, built end to end.</p>
-  </div>
-
-  {projects.map((p) => (
-    <>
-      <HorizontalCard
-        title={p.title}
-        desc={p.description}
-        url="/projects"
-        target="_self"
-        badge={p.status}
-      />
-      <div class="divider my-0"></div>
-    </>
-  ))}
-
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">How I work</div>
+  <!-- How I work -->
+  <section class="mb-10 scroll-mt-10">
+    <div class="text-3xl w-full font-bold mb-5">How I work</div>
     <p class="mb-5">I test what happens when things fail. In AI Canvas, I terminated orchestrator pods during active queries to examine session continuity and routing. A successful request is only one part of the story.</p>
     <ul class="grid gap-4">
       {profile.principles.map((pr) => (
@@ -76,13 +41,144 @@ const featuredWork = workCaseStudies;
         </li>
       ))}
     </ul>
-  </div>
+  </section>
 
-  <div class="mt-10">
+  <!-- Engineering work: full case studies -->
+  <section id="work" class="scroll-mt-10">
+    <div class="text-3xl w-full font-bold mb-2">Engineering work</div>
+    <p class="mb-5">Building systems for AI and cloud infrastructure — agent execution, platform coordination, and cloud networking.</p>
+
+    {workCaseStudies.map((w, i) => {
+      const job = experience.find((e) => e.id === w.id);
+      return (
+        <article class="mb-12">
+          <h2 class="text-2xl font-bold">{w.title} — {w.subtitle}</h2>
+          <p class="opacity-75 mb-2">{w.company} · {w.period}{i === 0 ? " · Featured work" : ""}</p>
+          <p class="mb-4">{w.tags.join(" · ")}</p>
+
+          <h3 class="font-bold text-lg mt-4">The problem</h3>
+          <p>{w.problem}</p>
+
+          <h3 class="font-bold text-lg mt-4">My contribution</h3>
+          <p>{w.contribution}</p>
+          {job && (
+            <ul class="list-disc ml-5 mt-4 grid gap-1">
+              {job.bullets.map((b) => (<li>{b}</li>))}
+            </ul>
+          )}
+
+          <h3 class="font-bold text-lg mt-4">What the work enables</h3>
+          <p>{w.enables}</p>
+
+          <h3 class="font-bold text-lg mt-4">Validation</h3>
+          <p>{w.teamContext}</p>
+          <div class="divider"></div>
+        </article>
+      );
+    })}
+  </section>
+
+  <!-- Independent projects: full stories -->
+  <section id="projects" class="scroll-mt-10">
+    <div class="text-3xl w-full font-bold mb-2">Independent projects</div>
+    <p class="mb-5">Two systems, built end to end. Selected personal work, with context before the source code.</p>
+
+    {projects.map((p) => (
+      <article class="mb-12" id={p.id}>
+        <h2 class="text-2xl font-bold">{p.title}</h2>
+        <p class="opacity-75 mb-2">{p.status} · {p.chips.join(" · ")}</p>
+        <p class="mb-4">{p.description}</p>
+
+        <h3 class="font-bold text-lg mt-4">The problem</h3>
+        <p>{p.caseStudy.problem}</p>
+
+        <h3 class="font-bold text-lg mt-4">What I built</h3>
+        <p>{p.caseStudy.approach}</p>
+
+        <h3 class="font-bold text-lg mt-4">Outcome</h3>
+        <p>{p.caseStudy.outcome}</p>
+
+        {p.detail && (
+          <>
+            <h3 class="font-bold text-lg mt-4">Notes</h3>
+            <p>{p.detail}</p>
+          </>
+        )}
+
+        {p.nextFocus && (
+          <p class="mt-2"><span class="font-bold">Next focus:</span> {p.nextFocus}</p>
+        )}
+
+        <p class="mt-4">
+          <a class="btn btn-sm" href={p.githubUrl} target="_blank">Explore the source ↗</a>
+        </p>
+        <div class="divider"></div>
+      </article>
+    ))}
+
+    <p class="mb-10">Find additional tools, experiments, and source code in the public repositories on <a href={links.github} target="_blank">GitHub ↗</a>.</p>
+  </section>
+
+  <!-- Experience: condensed timeline of all roles -->
+  <section id="experience" class="scroll-mt-10">
+    <div class="text-3xl w-full font-bold mb-5">Experience</div>
+
+    <div class="grid gap-8 mb-10">
+      {experience.map((job) => (
+        <article>
+          <h2 class="font-bold text-xl">{job.role}</h2>
+          <p class="opacity-75 mb-2">{job.period} at {job.company}</p>
+          {job.productLink && (
+            <p><a href={job.productLink.href} target="_blank">{job.productLink.text} ↗</a></p>
+          )}
+          <ul class="list-disc ml-5 mt-2 grid gap-1">
+            {job.bullets.map((b) => (<li>{b}</li>))}
+          </ul>
+          <p class="mt-2">
+            {job.chips.map((c) => (<span class="badge badge-outline mr-1 mb-1">{c}</span>))}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-2xl w-full font-bold mb-2">Education</div>
+    <ul class="grid gap-2 mb-10">
+      {education.map((e) => (
+        <li><span class="font-bold">{e.degree} — {e.school}</span> · {e.year}</li>
+      ))}
+    </ul>
+
+    <div class="text-2xl w-full font-bold mb-2">Academic projects</div>
+    <ul class="list-disc mx-6 mb-10 grid gap-2">
+      {academic.map((a) => (
+        <li><span class="font-bold">{a.name}</span> — {a.description} ({a.tech})</li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section class="scroll-mt-10">
+    <div class="text-3xl w-full font-bold mb-5">Skills</div>
+    {skills.map((cat) => (
+      <div class="mb-8">
+        <h3 class="font-bold text-xl">{cat.world}</h3>
+        <p class="opacity-75 mb-2">{cat.sub}</p>
+        {cat.groups.map((g) => (
+          <div class="mb-3">
+            <h4 class="font-semibold">{g.heading}</h4>
+            <p>{g.items.join(" · ")}</p>
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="mt-10 scroll-mt-10">
     <div class="text-3xl w-full font-bold mb-2">Get in touch</div>
     <p class="mb-4">I&rsquo;m happy to talk about software, infrastructure, and AI.</p>
     <a class="btn" href={`mailto:${links.email}`}>{links.email}</a>
     <a href={links.github} target="_blank" class="btn btn-outline ml-5">GitHub</a>
     <a href={links.linkedin} target="_blank" class="btn btn-outline ml-5">LinkedIn</a>
-  </div>
+  </section>
 </BaseLayout>
