@@ -1,4 +1,5 @@
 ---
+import { content } from "../data/content";
 const today = new Date();
 ---
 
@@ -7,8 +8,11 @@ const today = new Date();
     &copy; {today.getFullYear()} Sarvesh Karandikar
   </div>
   <div class="inline opacity-75">
-    Built with <a href="https://astro.build" target="_blank" class="font-bold">Astro</a> using the
-    <a href="https://github.com/manuelernestog/astrofy" target="_blank" class="font-bold">Astrofy Template</a>
+    <a href={`mailto:${content.links.email}`}>{content.links.email}</a>
+    {" · "}
+    <a href={content.links.github} target="_blank">GitHub</a>
+    {" · "}
+    <a href={content.links.linkedin} target="_blank">LinkedIn</a>
   </div>
 </footer>
 <style></style>
