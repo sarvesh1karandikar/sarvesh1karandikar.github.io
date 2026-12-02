@@ -89,6 +89,8 @@ export interface WorkCaseStudy {
   contribution: string;
   /** One boundary sentence: what was out of scope / who owned the rest. */
   teamContext: string;
+  /** Disruption-path evidence, shown under its own heading when present. */
+  disruptionCheck?: string;
   /** 1–2 line outcome, shown directly under the title. */
   tldr: string;
   /** Before → after change, using only facts already on this page. No invented numbers. */
@@ -126,14 +128,17 @@ export const content: SiteContent = {
       {
         title: "Make boundaries explicit.",
         text: "The AgentCore integration separates orchestration from sandbox execution. I build the coordination between the runtime and the services managing it, so isolation doesn't become fragmentation.",
+        link: { text: "AI Canvas case study", href: "#ai-canvas" },
       },
       {
         title: "Treat state as part of the design.",
         text: "I make session ownership explicit in the design, so overlapping requests route to the right session instead of the last writer.",
+        link: { text: "Nexus Dashboard case study", href: "#nexus-dashboard" },
       },
       {
         title: "Exercise the disruption path.",
         text: "Design for the disruption path, not just the happy path. Session continuity is proven when something stops, not when everything works.",
+        link: { text: "Cloud Network Controller case study", href: "#cloud-network-controller" },
       },
     ],
     timeline: [
@@ -234,13 +239,15 @@ export const content: SiteContent = {
       problem:
         "Sandbox execution separates the agent runtime from orchestration and session state. Those boundaries need coordination when requests overlap or an orchestrator stops.",
       contribution:
-        "I built the AgentCore management integration and the sandbox image, and worked on the orchestrator's session management and distributed task coordination using Redis and Temporal. The wider AI Canvas platform and architecture were shared team work.",
+        "I built the AgentCore management integration and the sandbox image, and worked on the orchestrator's session management and distributed task coordination using Redis and Temporal.",
       teamContext:
+        "The wider AI Canvas platform and architecture were shared team work.",
+      disruptionCheck:
         "I checked the disruption path by terminating orchestrator pods during active queries and examining session continuity and routing across instances.",
       tldr:
         "Agents now run in isolated sandboxes with coordinated sessions — and partners onboard themselves instead of waiting on the team.",
       outcome:
-        "Agents run in isolated sandboxes coordinated through Redis and Temporal, files move through a secure gRPC → presigned-S3 pipeline, and partners onboard themselves through self-serve registration instead of waiting on the team.",
+        "If an orchestrator pod stops mid-query, the session keeps going on another instance — and a partner registers a skill or MCP server without waiting on the team.",
     },
     {
       id: "nexus-dashboard",
@@ -252,13 +259,13 @@ export const content: SiteContent = {
       problem:
         "Without trusted communications between services and a shared way to coordinate active and standby instances, a certificate expiring or a takeover going wrong can break cluster communication and block device onboarding.",
       contribution:
-        "I worked on Kubernetes certificate management and external certificate authority integration for XE/XR device onboarding. I also implemented an SPI-based Java leader-election framework for active–standby configurations.",
+        "I owned certificate management and service coordination for the cluster — the parts that decide what the cluster trusts, and which instance leads.",
       teamContext:
         "The broader Nexus Dashboard product was built by the wider team.",
       tldr:
         "Cluster communication stays trusted automatically — certificates, signing, and leader election are handled by the system, not by hand.",
       outcome:
-        "Certificate creation and signing are automated across Kubernetes communications, external certificate authorities onboard Cisco XE/XR devices, and a Java leader-election framework coordinates active–standby instances.",
+        "Certificates renew and sign themselves, XE/XR devices onboard through the external CA, and a standby instance takes over when the active one stops.",
     },
     {
       id: "cloud-network-controller",
@@ -270,13 +277,13 @@ export const content: SiteContent = {
       problem:
         "Cloud configuration drifts and resources multiply across providers. Without a model that represents cloud resources and their relationships, misconfigurations are hard to find and connectivity is hard to reason about.",
       contribution:
-        "I built the Terraform collection service as part of the cloud networking work. It fed collected configuration into Dgraph, representing resources and their relationships in the broader network model.",
+        "I built the collection service that feeds cloud configuration into Dgraph, representing resources and their relationships in the broader network model.",
       teamContext:
         "The wider Cloud Network Controller product was built by the wider team.",
       tldr:
         "Cloud configuration becomes a queryable graph — drift and connectivity problems are visible instead of guessed at.",
       outcome:
-        "Terraform collection feeds resources and relationships into a graph database, config drift is detected across L4–L7 service chains, and a firewall-configuration analysis service assesses connectivity and traffic flows.",
+        "Drift across L4–L7 service chains is detected, and a connectivity question is answered by querying the graph instead of tracing configuration by hand.",
     },
   ],
 
@@ -377,7 +384,7 @@ export const content: SiteContent = {
         },
         {
           heading: "Orchestration",
-          items: ["Kubernetes", "Temporal", "Containers", "Docker"],
+          items: ["Kubernetes", "Temporal", "Containers (Docker)"],
           tier: "core",
         },
         {
