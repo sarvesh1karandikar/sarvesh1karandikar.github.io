@@ -1,9 +1,20 @@
-/* Site accent: deep teal. Used in exactly three places —
-   the primary "Get in touch" CTA, the "Featured work" marker,
-   and the active sidebar nav item. Everything else stays
-   monochrome (DaisyUI lofi / dark). */
+/* Site accent: deep teal. Spent on section markers, the primary
+   CTA, the "Featured work" marker, the active nav item, diagram
+   strokes, and link hovers — kept to one accent so it reads as
+   an identity, not decoration. */
 :root {
   --site-accent: #0f766e;
+  --site-accent-dark: #0d5c56;
+  --site-blue: #2563eb;
+  --site-amber: #b45309;
+}
+
+/* Lighter accent on dark backgrounds so teal text keeps
+   contrast (new finding N9): teal-400 on the dark theme. */
+[data-theme="dark"] {
+  --site-accent: #2dd4bf;
+  --site-blue: #60a5fa;
+  --site-amber: #f59e0b;
 }
 
 /* Skip link: visually hidden until focused (finding 13). */
@@ -13,13 +24,32 @@
   top: 0;
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--site-accent);
+  background: #0f766e;
   color: #fff;
   font-weight: 700;
 }
 .skip-link:focus {
   left: 0.5rem;
   top: 0.5rem;
+}
+
+/* Section eyebrow + rule (finding 3): hierarchy carried by a
+   numbered teal marker, not size and weight alone. */
+.section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+  margin-bottom: 0.25rem;
+}
+
+/* Outcome TL;DR under each case-study / project title. */
+.tldr {
+  border-left: 3px solid var(--site-accent);
+  padding-left: 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 600;
 }
 
 /* Active sidebar nav item (findings 2, 25): visible background,
@@ -32,20 +62,67 @@
 }
 
 /* Inline links: distinguishable from body text everywhere
-   (finding 10) — underline, no colour change, so the accent
-   stays reserved for the three places above. */
+   (finding 10) — underline, accent on hover. */
 main a:not(.btn):not(.badge) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+main a:not(.btn):not(.badge):hover {
+  color: var(--site-accent);
+}
 
-/* Primary CTA: the single accent button (finding 9). */
+/* Primary CTA: the single accent button (finding 9). Kept on
+   the dark teal in both themes — white on #0f766e is ~5.9:1. */
 .btn-accent-custom {
-  background-color: var(--site-accent);
-  border-color: var(--site-accent);
+  background-color: #0f766e;
+  border-color: #0f766e;
   color: #fff;
 }
 .btn-accent-custom:hover {
   background-color: #0d5c56;
   border-color: #0d5c56;
+}
+
+/* Case-study / project cards: subtle hover feedback (finding 33). */
+.case-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.case-card:hover {
+  border-color: var(--site-accent);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+
+/* Diagrams: horizontal scroll on narrow screens so labels stay
+   legible (finding 4); colour-coded strokes via theme-aware
+   variables so each diagram reads differently. */
+.diagram-scroll {
+  overflow-x: auto;
+}
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  min-width: 480px;
+}
+.diagram-svg .dg-teal { stroke: var(--site-accent); }
+.diagram-svg .dg-blue { stroke: var(--site-blue); }
+.diagram-svg .dg-amber { stroke: var(--site-amber); }
+.diagram-svg .dg-slate { stroke: currentColor; }
+.diagram-svg .dg-fill-teal { fill: var(--site-accent); stroke: none; }
+.diagram-svg .dg-fill-blue { fill: var(--site-blue); stroke: none; }
+.diagram-svg .dg-fill-amber { fill: var(--site-amber); stroke: none; }
+.diagram-svg .dg-fill-slate { fill: currentColor; stroke: none; }
+.diagram-svg .dg-text-teal { fill: var(--site-accent); }
+.diagram-svg .dg-text-blue { fill: var(--site-blue); }
+.diagram-svg .dg-text-amber { fill: var(--site-amber); }
+.diagram-svg .dg-text-slate { fill: currentColor; }
+
+/* Theme toggle: show the sun icon on dark, the moon on light. */
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* Visible keyboard focus everywhere (finding 33). */
+:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
 }
