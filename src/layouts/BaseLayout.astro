@@ -14,13 +14,14 @@ const {
   sideBarActiveItemID,
   ogType,
   robots,
+  canonical,
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="lofi">
   <head>
-    <BaseHead title={title} description={description} image={image} , ogType={ogType} robots={robots} />
+    <BaseHead title={title} description={description} image={image} , ogType={ogType} robots={robots} canonical={canonical} />
     <script is:inline>
       // Theme: a saved choice wins, otherwise respect the
       // visitor's colour-scheme preference (finding 23).
