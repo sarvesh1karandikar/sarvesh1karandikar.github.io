@@ -135,7 +135,7 @@ export const content: SiteContent = {
     timeline: [
       { period: "2020—23", label: "Cloud networking" },
       { period: "2023—25", label: "Platform engineering" },
-      { period: "2025—now", label: "AI applications" },
+      { period: "2025—now", label: "AI agent infrastructure" },
     ],
   },
 
@@ -261,7 +261,7 @@ export const content: SiteContent = {
       enables:
         "The integration and image support isolated agent execution, with session coordination managed by the surrounding runtime services.",
       teamContext:
-        "Validation: I terminated orchestrator pods during active queries to examine session continuity and routing across instances. This exercised a disruption path alongside normal execution; it does not by itself establish an availability or recovery guarantee.",
+        "I terminated orchestrator pods during active queries to examine session continuity and routing across instances. This exercised a disruption path alongside normal execution; it does not by itself establish an availability or recovery guarantee.",
     },
     {
       id: "nexus-dashboard",
@@ -271,7 +271,7 @@ export const content: SiteContent = {
       company: "Cisco",
       tags: ["Kubernetes", "Java", "PKI", "Postgres"],
       problem:
-        "Network management services need trusted communications and a shared way to coordinate active and standby instances.",
+        "Without trusted communications between services and a shared way to coordinate active and standby instances, a certificate expiring or a takeover going wrong can break cluster communication and block device onboarding.",
       contribution:
         "I worked on Kubernetes certificate management and external certificate authority integration for XE/XR device onboarding. I also implemented an SPI-based Java leader-election framework for active–standby configurations.",
       enables:
@@ -281,13 +281,13 @@ export const content: SiteContent = {
     },
     {
       id: "cloud-network-controller",
-      title: "Cloud APIC",
+      title: "Cloud Network Controller (Cloud APIC)",
       subtitle: "Mapping cloud network connections.",
       period: "Jul 2020 — Oct 2023",
       company: "Cisco",
       tags: ["Python", "Terraform", "Dgraph", "Cloud networking"],
       problem:
-        "A network model needs to represent cloud resources and the relationships between them, so configuration can be understood in context.",
+        "Cloud configuration drifts and resources multiply across providers. Without a model that represents cloud resources and their relationships, misconfigurations are hard to find and connectivity is hard to reason about.",
       contribution:
         "I built the Terraform collection service as part of the cloud networking work. It fed collected configuration into Dgraph, representing resources and their relationships in the broader network model.",
       enables:
@@ -304,7 +304,7 @@ export const content: SiteContent = {
       githubUrl: "https://github.com/sarvesh1karandikar/1DotDev",
       title: "1DotDev",
       description: "A WhatsApp-native assistant with user-specific history, remembered facts, notes, and reminders.",
-      status: "Implemented · hardening",
+      status: "Built and in use",
       chips: ["Node.js", "SQLite", "WhatsApp Cloud API"],
       caseStudy: {
         problem: "Bring everyday assistant tasks into an existing messaging interface while keeping each user's state separate.",
@@ -321,7 +321,7 @@ export const content: SiteContent = {
       githubUrl: "https://github.com/sarvesh1karandikar/ai-radar",
       title: "AI Systems Radar",
       description: "An automated reading digest that collects, deduplicates, groups, and ranks AI systems news and research.",
-      status: "Implemented · tested",
+      status: "Running on a schedule",
       chips: ["TypeScript", "TF-IDF", "Node.js", "GitHub Actions"],
       caseStudy: {
         problem: "Turn a scattered set of research feeds, engineering blogs, and community signals into a manageable reading list.",
@@ -382,13 +382,13 @@ export const content: SiteContent = {
 
   skills: [
     {
-      world: "⬡ Backend & Infrastructure",
+      world: "Backend & Infrastructure",
       sub: "Cloud networking and platform engineering",
       className: "infra",
       groups: [
         {
           heading: "Languages",
-          items: ["Go", "Java", "C++", "GraphQL"],
+          items: ["Go", "Java", "C++", "GraphQL", "Python"],
         },
         {
           heading: "Orchestration",
@@ -408,8 +408,8 @@ export const content: SiteContent = {
       ],
     },
     {
-      world: "✦ AI & Machine Learning",
-      sub: "Where it's all heading",
+      world: "AI & Machine Learning",
+      sub: "Agent runtimes, MCP, and retrieval",
       className: "ai",
       groups: [
         {
@@ -421,7 +421,7 @@ export const content: SiteContent = {
           items: ["TensorFlow", "PyTorch", "NumPy", "Pandas", "NLTK"],
         },
         {
-          heading: "Shared bridge",
+          heading: "Used across both",
           items: ["Python", "gRPC", "Redis"],
         },
       ],
