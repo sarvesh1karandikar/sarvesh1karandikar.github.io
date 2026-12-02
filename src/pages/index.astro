@@ -12,7 +12,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <section id="home" tabindex="-1" class="pb-12 mt-5 scroll-mt-20">
     <img
       src="/profile.jpg"
-      alt=""
+      alt="Sarvesh Karandikar"
       width="200"
       height="200"
       fetchpriority="high"
@@ -34,14 +34,14 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
     <nav aria-label="On this page" class="mt-6">
       <p class="text-sm font-semibold mb-2">On this page:</p>
       <ul class="flex flex-wrap gap-2">
-        <li><a class="chip-link" href="#home">Home</a></li>
-        <li><a class="chip-link" href="#career-arc">Career Arc</a></li>
-        <li><a class="chip-link" href="#how-i-work">How I Work</a></li>
-        <li><a class="chip-link" href="#work">Engineering Work</a></li>
-        <li><a class="chip-link" href="#projects">Independent Projects</a></li>
-        <li><a class="chip-link" href="#experience">Experience</a></li>
-        <li><a class="chip-link" href="#skills">Skills</a></li>
-        <li><a class="chip-link" href="#contact">Get in Touch</a></li>
+        <li><a class="chip-link" data-section="home" href="#home">Home</a></li>
+        <li><a class="chip-link" data-section="career-arc" href="#career-arc">Career Arc</a></li>
+        <li><a class="chip-link" data-section="how-i-work" href="#how-i-work">How I Work</a></li>
+        <li><a class="chip-link" data-section="work" href="#work">Engineering Work</a></li>
+        <li><a class="chip-link" data-section="projects" href="#projects">Independent Projects</a></li>
+        <li><a class="chip-link" data-section="experience" href="#experience">Experience</a></li>
+        <li><a class="chip-link" data-section="skills" href="#skills">Skills</a></li>
+        <li><a class="chip-link" data-section="contact" href="#contact">Get in Touch</a></li>
       </ul>
     </nav>
   </section>
@@ -49,7 +49,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <!-- Career arc -->
   <section id="career-arc" tabindex="-1" class="mb-12 scroll-mt-20">
     <p class="section-eyebrow">At a glance</p>
-    <h2 class="text-3xl w-full font-bold mb-4">Career arc</h2>
+    <h2 class="text-2xl w-full font-semibold mb-4">Career arc</h2>
     <ul class="relative border-l-2 border-base-300 pl-6 grid gap-4">
       {profile.timeline.map((t) => (
         <li class="relative">
@@ -63,12 +63,12 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <!-- How I work -->
   <section id="how-i-work" tabindex="-1" class="mb-12 scroll-mt-20">
     <p class="section-eyebrow">Principles</p>
-    <h2 class="text-3xl w-full font-bold mb-4">How I work</h2>
+    <h2 class="text-2xl w-full font-semibold mb-4">How I work</h2>
     <p class="mb-5">Three principles guide how I build: make the boundaries explicit, treat state as part of the design, and test what happens when things fail.</p>
     <ul class="grid gap-4">
       {profile.principles.map((pr) => (
         <li>
-          <h3 class="font-bold text-xl">{pr.title}</h3>
+          <h3 class="font-semibold text-xl">{pr.title}</h3>
           <p>{pr.text}</p>
         </li>
       ))}
@@ -79,18 +79,13 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <!-- Engineering work: full case studies -->
   <section id="work" tabindex="-1" class="mb-12 scroll-mt-20">
     <p class="section-eyebrow">Case studies</p>
-    <h2 class="text-3xl sm:text-4xl w-full font-bold mb-4">Engineering work</h2>
+    <h2 class="text-4xl w-full font-bold mb-4">Engineering work</h2>
     <p class="mb-5">Three systems where I owned a hard piece of the problem — agent execution, platform coordination, and cloud networking — and what each one now does.</p>
     <p class="text-sm mb-6">Diagram key:
       <span class="legend-dot" style="background: var(--site-accent)"></span> main flow ·
       <span class="legend-dot" style="background: var(--site-blue)"></span> stored state ·
       <span class="legend-dot" style="background: var(--site-amber)"></span> coordination ·
-      <span class="legend-dot" style="background: currentColor; opacity: .55"></span> outside the system.
-    </p>
-    <p class="mb-6 text-sm">
-      <a href="#ai-canvas">AI Canvas</a>{" · "}
-      <a href="#nexus-dashboard">Nexus Dashboard</a>{" · "}
-      <a href="#cloud-network-controller">Cloud Network Controller</a>
+      <span class="legend-dot" style="background: #6b7280"></span> outside the system.
     </p>
 
     {workCaseStudies.map((w, i) => {
@@ -107,29 +102,26 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
             {w.tags.map((t) => (<li class="badge badge-outline">{t}</li>))}
           </ul>
 
-          <h4 class="font-bold text-lg mt-4">The problem</h4>
+          <h4 class="font-semibold text-lg mt-4">The problem</h4>
           <p>{w.problem}</p>
 
-          <h4 class="font-bold text-lg mt-4">My contribution</h4>
+          <h4 class="font-semibold text-lg mt-4">My contribution</h4>
           <p>{w.contribution}</p>
           {job && (
             <ul class="list-disc ml-5 mt-4 grid gap-1">
               {job.bullets.map((b) => (<li>{b}</li>))}
             </ul>
           )}
-          {w.fieldNote && (
-            <p class="mt-3"><span class="font-bold">Closest to field work:</span> {w.fieldNote}</p>
-          )}
 
           {w.id === "ai-canvas" && (
             <figure class="mt-6">
-              <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: the orchestrator sends work through the AgentCore integration into an isolated sandbox; Redis and Temporal coordinate session state underneath.">
+              <div>
                 <div class="flow">
                   <div class="flow-row">
                     <div class="flow-box">Orchestrator</div>
-                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box">AgentCore</div>
-                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box">Sandbox</div>
                   </div>
                   <div class="flow-box flow-box--coord">Redis · Temporal — session coordination</div>
@@ -140,13 +132,13 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
           )}
           {w.id === "nexus-dashboard" && (
             <figure class="mt-6">
-              <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: a certificate authority signs services, and a leader-election framework coordinates one active instance with a standby.">
+              <div>
                 <div class="flow">
                   <div class="flow-row">
                     <div class="flow-box">Certificate authority</div>
-                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box">Signed services</div>
-                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box flow-box--ext">Devices</div>
                   </div>
                   <div class="flow-box flow-box--coord">Leader election — active ⇄ standby</div>
@@ -157,26 +149,25 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
           )}
           {w.id === "cloud-network-controller" && (
             <figure class="mt-6">
-              <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: Terraform collects cloud configuration into a Dgraph graph database, which feeds the network model; the graph links resources to each other.">
+              <div>
                 <div class="flow">
                   <div class="flow-row">
                     <div class="flow-box">Terraform</div>
-                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box flow-box--state">Dgraph</div>
-                    <span class="flow-arrow" aria-hidden="true">→</span>
+                    <span class="flow-arrow" aria-hidden="true"></span>
                     <div class="flow-box flow-box--ext">Network model</div>
                   </div>
-                  <div class="flow-box flow-box--state">Collected resources, linked as a graph</div>
                 </div>
               </div>
               <figcaption class="text-sm mt-1">How configuration becomes a queryable graph.</figcaption>
             </figure>
           )}
 
-          <h4 class="font-bold text-lg mt-4">Scope</h4>
+          <h4 class="font-semibold text-lg mt-4">Scope</h4>
           <p>{w.teamContext}</p>
 
-          <h4 class="font-bold text-lg mt-4">What changed</h4>
+          <h4 class="font-semibold text-lg mt-4">What it does now</h4>
           <p>{w.outcome}</p>
 
           {w.id === "ai-canvas" && (
@@ -193,8 +184,14 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <!-- Independent projects: full stories -->
   <section id="projects" tabindex="-1" class="mb-12 scroll-mt-20">
     <p class="section-eyebrow">Side projects</p>
-    <h2 class="text-3xl sm:text-4xl w-full font-bold mb-4">Independent projects</h2>
+    <h2 class="text-4xl w-full font-bold mb-4">Independent projects</h2>
     <p class="mb-5">Two systems I designed and built end to end, chosen because each one forced a different hard problem: per-user state in a chat interface, and ranking without an LLM.</p>
+    <p class="text-sm mb-6">Diagram key:
+      <span class="legend-dot" style="background: var(--site-accent)"></span> main flow ·
+      <span class="legend-dot" style="background: var(--site-blue)"></span> stored state ·
+      <span class="legend-dot" style="background: var(--site-amber)"></span> coordination ·
+      <span class="legend-dot" style="background: #6b7280"></span> outside the system.
+    </p>
 
     {projects.map((p) => (
       <article class="case-card mb-10 rounded-lg border border-base-300 p-5 sm:p-6 scroll-mt-20" id={p.id}>
@@ -206,23 +203,23 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
         </ul>
         <p class="mb-4">{p.description}</p>
 
-        <h4 class="font-bold text-lg mt-4">The problem</h4>
+        <h4 class="font-semibold text-lg mt-4">The problem</h4>
         <p>{p.caseStudy.problem}</p>
 
-        <h4 class="font-bold text-lg mt-4">What I built</h4>
+        <h4 class="font-semibold text-lg mt-4">What I built</h4>
         <p>{p.caseStudy.approach}</p>
 
         {p.id === "1dotdev" && (
           <figure class="mt-6">
-            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: a WhatsApp message reaches a Node.js bridge, which verifies the sender, loads per-user state from SQLite, gets a model response, and replies through WhatsApp.">
+            <div>
               <div class="flow">
                 <div class="flow-row">
-                  <div class="flow-box">WhatsApp</div>
-                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-box flow-box--ext">WhatsApp</div>
+                  <span class="flow-arrow" aria-hidden="true"></span>
                   <div class="flow-box">Bridge</div>
-                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <span class="flow-arrow" aria-hidden="true"></span>
                   <div class="flow-box">Model</div>
-                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <span class="flow-arrow" aria-hidden="true"></span>
                   <div class="flow-box">Reply</div>
                 </div>
                 <div class="flow-box flow-box--state">SQLite — per-user state</div>
@@ -233,25 +230,24 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
         )}
         {p.id === "ai-systems-radar" && (
           <figure class="mt-6">
-            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: public sources are deduplicated, clustered and ranked with TF-IDF, then published as an attributed dated digest through GitHub Actions.">
+            <div>
               <div class="flow">
                 <div class="flow-row">
                   <div class="flow-box flow-box--ext">Sources</div>
-                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <span class="flow-arrow" aria-hidden="true"></span>
                   <div class="flow-box">Deduplicate</div>
-                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <span class="flow-arrow" aria-hidden="true"></span>
                   <div class="flow-box">Cluster · rank</div>
-                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <span class="flow-arrow" aria-hidden="true"></span>
                   <div class="flow-box">Digest</div>
                 </div>
-                <div class="flow-box flow-box--note">TF-IDF similarity · no LLM dependency · published via GitHub Actions</div>
               </div>
             </div>
             <figcaption class="text-sm mt-1">From scattered sources to one ranked digest.</figcaption>
           </figure>
         )}
 
-        <h4 class="font-bold text-lg mt-4">What changed</h4>
+        <h4 class="font-semibold text-lg mt-4">What it does now</h4>
         <p>{p.caseStudy.outcome}</p>
 
         {p.detail && (
@@ -261,6 +257,9 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
         <p class="mt-4">
           <a class="btn btn-sm btn-accent-custom" href={p.githubUrl} target="_blank" rel="noopener noreferrer">{p.title === "1DotDev" ? "Explore 1DotDev source ↗" : "Explore AI Systems Radar source ↗"}</a>
         </p>
+        {p.liveUrl && (
+          <p class="mt-2 text-sm"><a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.liveLabel} ↗</a></p>
+        )}
 
         {p.nextFocus && (
           <p class="mt-2"><span class="font-bold">What I'm improving next:</span> {p.nextFocus}</p>
@@ -272,7 +271,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <!-- Experience: condensed timeline of all roles -->
   <section id="experience" tabindex="-1" class="mb-12 scroll-mt-20">
     <p class="section-eyebrow">Career history</p>
-    <h2 class="text-3xl w-full font-bold mb-4">Experience</h2>
+    <h2 class="text-3xl w-full font-semibold mb-4">Experience</h2>
 
     <ul class="relative border-l-2 border-base-300 pl-6 grid gap-5 mb-10">
       {experience.map((job) => {
@@ -281,7 +280,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
         return (
           <li class="relative">
             <span aria-hidden="true" class="absolute -left-[1.95rem] top-1.5 h-3 w-3 rounded-full bg-base-content"></span>
-            <h3 class="font-bold text-lg">{job.role}</h3>
+            <h3 class="font-semibold text-lg">{job.role}</h3>
             <p class="text-sm font-medium">{job.company} · {job.period}
               {cs && (
                 <span> · <a href={`#${job.id}`}>See the {cs.title} case study ↑</a></span>
@@ -300,14 +299,14 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
       })}
     </ul>
 
-    <h3 class="text-xl w-full font-bold mb-4">Education</h3>
+    <h3 class="text-xl w-full font-semibold mb-4">Education</h3>
     <ul class="grid gap-2 mb-10">
       {education.map((e) => (
         <li><span class="font-bold">{e.degree} — {e.school}</span> · {e.year}</li>
       ))}
     </ul>
 
-    <h3 class="text-xl w-full font-bold mb-4">Academic projects</h3>
+    <h3 class="text-xl w-full font-semibold mb-4">Academic projects</h3>
     <ul class="list-disc ml-5 mb-4 grid gap-2">
       {academic.filter((a) => a.name.includes("FAQ Chatbot") || a.name.includes("Satellite Road Detection")).map((a) => (
         <li><span class="font-bold">{a.name}</span> — {a.description} ({a.tech})</li>
@@ -316,10 +315,16 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
     <p class="text-sm">Earlier academic work: DCGAN image synthesis · CIFAR-10 classifier · LSTM text generator · Offspring Face GAN. <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf">Full list in the résumé (PDF)</a>.</p>
   </section>
 
+  <!-- Mid-page CTA: a desktop reader finishing Experience gets a contact path here -->
+  <div class="flex flex-wrap gap-3 mb-12">
+    <a class="btn btn-sm btn-accent-custom" href={mailHref}>Get in touch</a>
+    <a href={links.resume} download="Sarvesh-Karandikar-Resume.pdf" class="btn btn-sm btn-outline">Résumé (PDF) — download</a>
+  </div>
+
   <!-- Skills -->
   <section id="skills" tabindex="-1" class="mb-12 scroll-mt-20">
     <p class="section-eyebrow">Toolkit</p>
-    <h2 class="text-3xl w-full font-bold mb-4">Skills</h2>
+    <h2 class="text-3xl w-full font-semibold mb-4">Skills</h2>
     <p class="mb-5">Filled badges are the core toolkit — what the case studies and projects above actually use. Outlined badges are working knowledge.</p>
     {skills.map((cat) => {
       const merged: { heading: string; items: { name: string; core: boolean }[] }[] = [];
@@ -330,7 +335,7 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
       }
       return (
         <div class="case-card mb-8 rounded-lg border border-base-300 p-5">
-          <h3 class="font-bold text-xl">{cat.world}</h3>
+          <h3 class="font-semibold text-xl">{cat.world}</h3>
           <p class="text-sm mb-4">{cat.sub}</p>
           {merged.map((g) => (
             <div class="mb-3">
@@ -350,9 +355,9 @@ const mailHref = `mailto:${links.email}?subject=${encodeURIComponent(mailSubject
   <!-- Contact -->
   <section id="contact" tabindex="-1" class="mt-10 scroll-mt-20">
     <p class="section-eyebrow">Contact</p>
-    <h2 class="text-3xl w-full font-bold mb-4">Get in touch</h2>
+    <h2 class="text-2xl w-full font-semibold mb-4">Get in touch</h2>
     <p class="mb-4">If you&rsquo;re hiring for agent infrastructure or Forward Deployed Engineer roles in the Bay Area, I&rsquo;d welcome a conversation.</p>
-    <p class="mb-4">Based in San Jose, CA. I&rsquo;m open to conversations now — email is the best way to reach me.</p>
+    <p class="mb-4">I&rsquo;m open to conversations now — email is the best way to reach me.</p>
     <p class="mb-4">Email: <a href={`mailto:${links.email}`}>{links.email}</a></p>
     <div class="flex flex-wrap gap-3">
       <a class="btn btn-accent-custom" href={mailHref}>Email me</a>
